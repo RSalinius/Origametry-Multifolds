@@ -166,3 +166,52 @@ pendiente de una revisión cuidadosa.
   - Sin verificar: la lista de citas de Alperin–Lang (Semantic Scholar limitó las peticiones), un
     PDF de RIMS Kôkyûroku que no se pudo extraer y una quíntica de 4 pliegues atribuida a Ghourabi
     et al., vista sólo de segunda mano.
+
+## R5. ¿Ritmo mayor que 2 por pliegue? — 2026-11-29
+
+**Dos nociones de "resolver".** (i) *Inversión lineal*: E es lineal en los datos, así que para cada f
+los datos salen racionales (R4). (ii) *Dominancia*: el mapa datos → coeficientes de E tiene jacobiano
+de rango completo, así que se resuelven las ecuaciones **genéricas** de grado N, siempre que se pueda
+**invertir**, es decir, encontrar datos reales construibles con 1 pliegue sobre ℚ(f). Así es como
+funciona König–Nedrenco, que tiene una ecuación auxiliar de grado 8 par. La dominancia es necesaria,
+no suficiente.
+
+**R5a. En el marco lineal el ritmo 2 es óptimo (exacto, salvo ±1).** Scripts: `rows_enum.py`,
+`rows_degree_bound.py`, `search_linear.py`, `search_nonlinear_dirs.py`.
+- Filas de acoplamiento con pliegues perpendiculares o paralelos (AL5, AL7, AL8, AL10, ambas
+  orientaciones): ritmo min(grado que sube, parámetros) ≤ 2, y sólo AL10 general alcanza 2. AL7 se
+  reduce a una única combinación de los datos (con F ⊥ G, ρ_Fρ_G es la simetría central en F ∩ G).
+- Grado de fila ≤ 2 para direcciones de clase A/B, para direcciones constantes (AL2) y para filas de un
+  solo pliegue (AL3, AL6). Como E es un determinante (k + 1) × (k + 1), **deg E ≤ 2k + 2**: en este marco
+  k pliegues no pasan de grado 2k + 2, y R4 alcanza 2k + 1.
+- Las filas sólo llegan a grado 3 cuando hay direcciones giradas un ángulo fijo, que es lo que da
+  AL9; pero AL9 consume las dos condiciones del pliegue.
+- Búsqueda exhaustiva con k = 2 (direcciones por AL1 o AL9, todas las filas, cualquier par): el grado
+  máximo con inversión lineal es **5**, y sólo lo alcanza la configuración de R4. Dejando también libres
+  las direcciones de los datos (parámetros no lineales), ninguna configuración perpendicular pasa de
+  grado genuino 5.
+- k = 3 (muestra aleatoria de 3000 de 72 792 configuraciones; `data/search_linear_k3.txt`): el grado
+  máximo con inversión lineal es **7 = 2k + 1**, y una sola configuración lo alcanza (AL6 + AL10 general
+  + AL6, en estrella F_0–F_1, F_0–F_2: equivale a la cadena de R4). Ninguna llega a 8.
+
+**R5b. Cadenas no lineales con AL8, que generalizan König–Nedrenco** (`al8_chain.py`,
+`hybrid_chain.py`). F_1 cumple AL6; en cada paso F_{j+1} es la mediatriz de S_j y ρ_{F_j}(Q_j) (AL8);
+F_k cumple AL6.
+- k = 2: grado 7, dominante (rango 8/8): reproduce a König–Nedrenco.
+- k = 3 (AL8, AL8): grado 15 irreducible, rango 15/16. **No es dominante: falta un parámetro.**
+  El grado se duplica en cada paso, pero cada paso sólo aporta 4 parámetros.
+- **Híbrido k = 3 (AL8 y luego AL1 + AL10): factor genuino de grado 13** (más el factor isótropo
+  |n_{F_1}|²), con rango tangente 14/14: **dominante sobre las ecuaciones genéricas de grado 13**.
+  R4 da grado 7 con 3 pliegues. **Inversión no estudiada:** los datos de la cabeza y de AL8 entran de
+  forma no lineal. Si se pudiera invertir con construcciones de 1 pliegue (al estilo de
+  König–Nedrenco), daría k ≤ 3 para el grado 13 genérico. NUMÉRICO/EXACTO en un punto; no es un
+  teorema.
+- k = 4 (AL8, AL10, AL10): grado genuino 19, rango ≤ 17. No es dominante: tras un paso AL8, cada paso
+  AL10 sube el grado en 6 pero sólo aporta 4 parámetros.
+
+**Conclusión.** Con inversión lineal (la que da teoremas para todo f), el ritmo 2 es el máximo de
+este marco. Los pasos no lineales aportan grado deprisa, pero sólo unos 4 parámetros por pliegue (2
+desplazamientos y 2 direcciones por alineación), así que con estos tipos de paso no se puede superar
+un ritmo de 4 ni siquiera en el sentido de la dominancia, y los híbridos sólo ganan una constante.
+Para un ritmo asintótico mayor que 2 haría falta (a) una familia con inversión controlada y más de 2
+parámetros útiles por pliegue, o (b) salir del modelo "un único k-fold con E = f" (pasos iterados, D2).

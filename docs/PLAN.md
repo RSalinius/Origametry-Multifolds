@@ -7,7 +7,10 @@ Estado al 2026-11-29: hecho (a) (R1), la cota inferior en papel (R2), el lema de
 
 1. **Redactar R4** como nota o artículo (LaTeX) y hacer una búsqueda bibliográfica dirigida para
    confirmar que es nuevo.
-2. **¿Ritmo mayor que 2 por pliegue?** En el marco lineal (direcciones fijadas por x, condiciones
+2. **[Hecho en parte, R5]** En el marco lineal el ritmo 2 es óptimo. Lo que queda abierto: **invertir el
+   híbrido de 3 pliegues que es dominante sobre el grado 13** (AL6, AL8, AL1 + AL10, AL6), buscando
+   estructura triangular y una ecuación auxiliar de grado bajo, al estilo de König–Nedrenco.
+   **¿Ritmo mayor que 2 por pliegue?** (texto original) En el marco lineal (direcciones fijadas por x, condiciones
    lineales en los desplazamientos), el ritmo es min(grado que sube por pliegue, parámetros por
    pliegue). Hay que buscar condiciones con 3 parámetros y grado 3. Candidatos:
    - alineaciones entre pliegues no consecutivos (F_j y F_{j+2} son paralelos);
