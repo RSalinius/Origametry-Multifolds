@@ -1,6 +1,28 @@
 # Plan de trabajo — OP 4.2
 
-Estado al 2026-11-29: hecho (a) (R1), la cota inferior en papel (R2) y el lema de la espiral (R3).
+Estado al 2026-11-29: hecho (a) (R1), la cota inferior en papel (R2), el lema de la espiral (R3) y
+**R4: k_n ≤ ⌊n/2⌋** (AL1 + AL10 con L_1 ≠ L_2). La escala de k_n queda entre log₁₆ n y n/2.
+
+## Siguiente (tras R4)
+
+1. **Redactar R4** como nota o artículo (LaTeX) y hacer una búsqueda bibliográfica dirigida para
+   confirmar que es nuevo.
+2. **¿Ritmo mayor que 2 por pliegue?** En el marco lineal (direcciones fijadas por x, condiciones
+   lineales en los desplazamientos), el ritmo es min(grado que sube por pliegue, parámetros por
+   pliegue). Hay que buscar condiciones con 3 parámetros y grado 3. Candidatos:
+   - alineaciones entre pliegues no consecutivos (F_j y F_{j+2} son paralelos);
+   - AL9, que rota la dirección un ángulo fijo y aporta 2 desplazamientos en una sola ecuación;
+   - pliegues de dirección fija (AL2).
+
+   Método: barrido sistemático con `al10_chain.py` generalizado.
+3. **Híbridos no lineales:** cabezas o colas de tipo König–Nedrenco (AL6ab8, grado 7 con 2 pliegues)
+   unidas a la cadena lineal. Si una cola de 2 pliegues aportara 6 grados, se ganaría una constante
+   sobre ⌊n/2⌋.
+4. **Cota inferior:** ¿hay un argumento de recuento de parámetros para un único k-fold (D1) que dé una
+   cota lineal en n? La dimensión esencial ed_p no se aplica directamente, porque el paso de k
+   pliegues tiene grado divisible por p.
+
+Las líneas A y B de abajo son el plan original (anterior a R4).
 
 ## Cómo leer el problema
 

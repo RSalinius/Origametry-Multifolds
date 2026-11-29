@@ -1,0 +1,122 @@
+[
+ {
+  "k": 1,
+  "variant": "plain",
+  "eliminant_degree_total": 3,
+  "fixed_factor": "2",
+  "genuine_degree": 3,
+  "n_data": 6,
+  "jacobian_rank": 4,
+  "needed_rank_projective": 4
+ },
+ {
+  "k": 2,
+  "variant": "plain",
+  "eliminant_degree_total": 5,
+  "fixed_factor": "2",
+  "genuine_degree": 5,
+  "n_data": 8,
+  "jacobian_rank": 6,
+  "needed_rank_projective": 6
+ },
+ {
+  "k": 3,
+  "variant": "plain",
+  "eliminant_degree_total": 7,
+  "fixed_factor": "32",
+  "genuine_degree": 7,
+  "n_data": 10,
+  "jacobian_rank": 8,
+  "needed_rank_projective": 8
+ },
+ {
+  "k": 4,
+  "variant": "plain",
+  "eliminant_degree_total": 9,
+  "fixed_factor": "4",
+  "genuine_degree": 9,
+  "n_data": 12,
+  "jacobian_rank": 10,
+  "needed_rank_projective": 10
+ },
+ {
+  "k": 1,
+  "variant": "swap",
+  "eliminant_degree_total": 3,
+  "fixed_factor": "2",
+  "genuine_degree": 3,
+  "n_data": 6,
+  "jacobian_rank": 4,
+  "needed_rank_projective": 4
+ },
+ {
+  "k": 2,
+  "variant": "swap",
+  "eliminant_degree_total": 5,
+  "fixed_factor": "2",
+  "genuine_degree": 5,
+  "n_data": 8,
+  "jacobian_rank": 6,
+  "needed_rank_projective": 6
+ },
+ {
+  "k": 3,
+  "variant": "swap",
+  "eliminant_degree_total": 7,
+  "fixed_factor": "16",
+  "genuine_degree": 7,
+  "n_data": 10,
+  "jacobian_rank": 8,
+  "needed_rank_projective": 8
+ },
+ {
+  "k": 4,
+  "variant": "swap",
+  "eliminant_degree_total": 9,
+  "fixed_factor": "4",
+  "genuine_degree": 9,
+  "n_data": 12,
+  "jacobian_rank": 10,
+  "needed_rank_projective": 10
+ },
+ {
+  "k": 1,
+  "variant": "alt",
+  "eliminant_degree_total": 3,
+  "fixed_factor": "2",
+  "genuine_degree": 3,
+  "n_data": 6,
+  "jacobian_rank": 4,
+  "needed_rank_projective": 4
+ },
+ {
+  "k": 2,
+  "variant": "alt",
+  "eliminant_degree_total": 5,
+  "fixed_factor": "2",
+  "genuine_degree": 5,
+  "n_data": 8,
+  "jacobian_rank": 6,
+  "needed_rank_projective": 6
+ },
+ {
+  "k": 3,
+  "variant": "alt",
+  "eliminant_degree_total": 7,
+  "fixed_factor": "16",
+  "genuine_degree": 7,
+  "n_data": 10,
+  "jacobian_rank": 8,
+  "needed_rank_projective": 8
+ },
+ {
+  "k": 4,
+  "variant": "alt",
+  "eliminant_degree_total": 9,
+  "fixed_factor": "8",
+  "genuine_degree": 9,
+  "n_data": 12,
+  "jacobian_rank": 10,
+  "needed_rank_projective": 10
+ }
+]

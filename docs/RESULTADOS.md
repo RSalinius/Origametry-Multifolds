@@ -82,3 +82,78 @@ nulos, la bala es una **espiral de semejanza** de centro A, ángulo 90° y razó
 alternan entre dos direcciones perpendiculares, F_{j+2} ∥ F_j, y F_{j+2} = h_{A,−x²}(F_j). No ahorra
 pliegues en el esquema de Alperin–Lang (cada giro sigue costando AL1 + AL10), pero dice dónde buscar
 una alineación que salte varios giros (ver `PLAN.md`, A2).
+
+## R4. **k pliegues resuelven grado 2k + 1: k_n ≤ ⌊n/2⌋** — demostración + verificación exacta, 2026-11-29
+
+Scripts: `scripts/al10_chain.py` (dominancia, k = 1..6; `data/al10_chain.json`),
+`scripts/al10_proof_check.py` (lemas con direcciones simbólicas), `scripts/al10_verify.py`
+(extremo a extremo, exacto), `scripts/al10_export_hc.py` + `scripts/hc/count_al10.jl` (recuento, numérico).
+
+**Construcción (el "k-fold AL10 general").** Pliegues F_1..F_k; datos: punto O_h y recta H, rectas
+L_j, M_j (j = 1..k−1), punto O_t y recta T.
+- AL6 (cabeza): el reflejo de O_h en F_1 está en H.
+- Para j = 1..k−1: **AL1** F_j ⊥ F_{j+1}, y **AL10 con L_1 ≠ L_2**: el reflejo en F_{j+1} del punto
+  F_j ∩ L_j está en M_j.
+- AL6 (cola): el reflejo de O_t en F_k está en T.
+
+En total 1 + 2(k − 1) + 1 = 2k condiciones para 2k grados de libertad, todas alineaciones de
+Alperin–Lang entre pares de pliegues. Alperin–Lang usan el caso L_j = M_j, y por eso necesitan n − 2
+pliegues: con L_j = M_j cada pliegue aporta un parámetro, y con L_j ≠ M_j aporta dos.
+
+**Teorema (R4).** Para todo k ≥ 1 y todo polinomio real f de grado n ≤ 2k + 1, existen datos con
+coordenadas en ℚ(coeficientes de f) tales que las soluciones reales de ese k-fold son exactamente las
+raíces reales de f: x es la pendiente de F_1 (normal (x, 1)). Por tanto
+**k_n ≤ ⌈(n − 1)/2⌉ = ⌊n/2⌋** (n ≥ 3), frente a n − 2 del Teorema 4.6.
+Casos: n = 5 → 2 pliegues (nueva prueba del teorema de Nishimura, con el 2FA AL16ab10a); n = 6, 7 → 3;
+n = 8, 9 → 4.
+
+**Demostración.** Por AL1, todas las direcciones quedan fijadas por x: normales alternas (x, 1) y
+(1, −x). Con las direcciones fijas, cada alineación es **lineal** en los desplazamientos w_j de los
+pliegues y en los desplazamientos de los datos (`al10_proof_check.py`, simbólico):
+- (H) cabeza: ν_H(x)·w_1 = q_1(x), con ν_H lineal fijo (sólo depende de la dirección de H) y q_1
+  recorriendo **todo** P_2 (polinomios de grado ≤ 2) al variar O_h y el desplazamiento de H;
+- (S) paso: D_j(x)·w_{j+1} = Q_j(x)·w_j + (1 + x²)·β_j(x), con D_j = 2λ_jμ_j (formas lineales de las
+  direcciones de L_j y M_j), Q_j cuadrático fijo y β_j recorriendo **todo** P_1 al variar los
+  desplazamientos de L_j, M_j (si L_j ∦ M_j);
+- (T) cola: análogo a (H), con ν_T y q_T ∈ P_2.
+
+Escribiendo w_j = N_j/Δ_j, con Δ_1 = ν_H, Δ_{j+1} = D_jΔ_j y N_{j+1} = Q_jN_j + (1 + x²)β_jΔ_j, la
+condición final es E = ν_T·N_k − q_T·Δ_k = 0, con deg Δ_k = 2k − 1.
+
+*Inducción:* {N_j} = P_{2j}. Es cierto para j = 1. Si lo es para j, entonces
+{N_{j+1}} = Q_j·P_{2j} + (1 + x²)Δ_j·P_1. Si gcd(Q_j, (1 + x²)Δ_j) = 1, la suma es directa (Q_j | B con
+deg B ≤ 1 obliga a B = 0) y tiene dimensión 2j + 3 = dim P_{2j+2}. Al final,
+ν_T·P_{2k} + Δ_k·P_2 = P_{2k+1} si ν_T ∤ Δ_k: ν_T·P_{2k} son los múltiplos de ν_T y Δ_k no se anula en
+su raíz.
+
+*Coprimalidad:* se cumple para direcciones genéricas. Res(Q_j, 1 + x²) = 4|n_L|²|n_M|² ≠ 0;
+Res(Q_j, D_j) ≠ 0 si L_j ∦ M_j; y Res(Q_j, ν) es una forma cuadrática no nula en la dirección ν.
+
+*Conclusión:* como E es lineal en los desplazamientos de los datos, el mapa datos → coeficientes de E
+es lineal y **sobreyectivo**. Para cada f existen datos racionales con E = f, que se obtienen
+resolviendo un sistema lineal. Se eligen direcciones racionales que eviten el conjunto finito de
+valores malos, incluido que una raíz de f anule ν_H o algún D_i. Para cada raíz real x_0, los
+w_j = N_j(x_0)/Δ_j(x_0) son reales y únicos, y dan pliegues reales que cumplen todas las alineaciones.
+Recíprocamente, toda solución con pliegues reales finitos tiene direcciones alternas con un x común y
+cumple E(x) = 0. Las soluciones son finitas, porque E = f ≠ 0 (más quizá x = ∞ si deg f < 2k + 1). ∎
+Los pasos de álgebra lineal están comprobados simbólicamente; el texto de la demostración está
+pendiente de una revisión cuidadosa.
+
+**Verificación.**
+- Dominancia: el rango del mapa lineal datos → coeficientes es 2k + 2, es decir, el mapa es
+  sobreyectivo, para k = 1..6, con tres variantes de orientación de AL10. El eliminante tiene grado
+  exactamente 2k + 1 y no tiene factores espurios. **Exacto.**
+- Extremo a extremo con datos racionales (`al10_verify.py`), para (k, grado) = (2, 5), (3, 7), (3, 6)
+  y (4, 9) con raíces racionales: se cumple E = f; todas las alineaciones son exactas en cada raíz,
+  según una implementación geométrica independiente (`lill.py`); y el jacobiano del sistema completo
+  (3k coordenadas de recta) tiene rango completo. **Exacto.**
+- Sistema completo con HomotopyContinuation (carta a₁u + a₂v = 1): el número de caminos es igual al
+  grado (5 y 7) y los extremos son las raíces conocidas, sin soluciones finitas espurias; en ambos
+  casos se perdió el camino de x = 1. **Numérico:** los números de condición son ~10²⁷ por la escala
+  de los coeficientes, y HC etiqueta los extremos como "singulares" aunque el jacobiano exacto es
+  regular.
+  - Si se admite la recta del infinito como pliegue, aparece una componente espuria de dimensión
+    positiva: un pliegue igual a la recta del infinito anula AL1, AL10 y AL6. No es un pliegue, y la
+    Def. 13 de Alperin–Lang ("finite region of the plane") la excluye.
+- Novedad: la búsqueda bibliográfica (2026-11-29) no encontró nada mejor que n − 2 para n general.
+  Conviene una búsqueda dirigida (AL10 con L_1 ≠ L_2, "2k+1") antes de afirmar prioridad.

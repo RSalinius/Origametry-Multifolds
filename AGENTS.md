@@ -48,7 +48,9 @@ T = P_{n+1}; bala X_k = P_k − x·b_{k−1}·d_k (Horner b_0 = c_0, b_k = x b_{
 
 - Cota superior general: n − 2 (Alperin–Lang 2009; reformulada por Lucero 2019: n pliegues ⇒ grado ≤ n + 2).
 - n = 5: 2 pliegues (Nishimura 2015, AL4a6ab). n = 7 genérico: 2 pliegues (König–Nedrenco, AL6ab8).
-- No se conoce ninguna mejora para n general ni ninguna cota inferior publicada.
+- No se conoce ninguna mejora publicada para n general ni ninguna cota inferior publicada.
+- **Resultado propio (R4, 2026-11-29): k_n ≤ ⌊n/2⌋**, con AL6 + (AL1, AL10 con L_1 ≠ L_2)^{k−1} + AL6
+  (`scripts/al10_*.py`). Cota inferior propia (R2, en papel): k_n ≥ log n / (2 log δ).
 - Proyecto hermano (OP 4.1, `C:\Users\Gamer\Desktop\Lean Origami`, **sólo lectura**): teorema Lean
   `prime_le_of_inTower` (torres de pasos de grado ≤ D sólo dan primos ≤ D en la clausura normal) y
   obstrucciones para ócticas con 2 pliegues.
@@ -75,6 +77,7 @@ T = P_{n+1}; bala X_k = P_k − x·b_{k−1}·d_k (Horner b_0 = c_0, b_k = x b_{
 
 - `scripts/lill.py` — Lill, bala, sistema del (n − 2)-fold, cadena AL1+AL10 (con autotest).
 - `scripts/al_multifold.py` — verificación de la construcción de Alperin–Lang (n = 3..8).
+- `scripts/al10_chain.py`, `al10_proof_check.py`, `al10_verify.py`, `al10_export_hc.py` — R4.
 - `scripts/export_hc.py`, `scripts/hc/*.jl` — recuento numérico de soluciones complejas.
 - `scripts/data/` — salidas JSON.
 - `docs/` — literatura, resultados, plan.
