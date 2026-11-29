@@ -206,6 +206,37 @@ F_k cumple AL6.
   forma no lineal. Si se pudiera invertir con construcciones de 1 pliegue (al estilo de
   König–Nedrenco), daría k ≤ 3 para el grado 13 genérico. NUMÉRICO/EXACTO en un punto; no es un
   teorema.
+- **Inversión del híbrido de grado 13** (`hybrid13_structure.py`, `hybrid13_slices.py`,
+  `hc/hybrid13_fibre.jl`):
+  - Con la cabeza normalizada (foco (0, 0), tangente en el vértice y = 1), E = (t² + 1)·g(t) con
+    g irreducible de grado 13.
+  - E es **lineal en L, lineal en M** (coordenadas homogéneas), afín en los datos de la cola (T, w_D) y
+    lineal en la dirección de la directriz; pero tiene **grado 5 en Q y en S** (los datos de AL8). La
+    estructura es multilineal, no lineal conjunta, así que no hay inversión racional como en R4.
+  - Recuento exacto: 14 datos (el desplazamiento vertical de la cabeza es una simetría) frente a 13
+    condiciones proyectivas, así que la fibra sobre un f genérico es una **curva**.
+  - **La tangente de la fibra sólo mueve L, M y la recta de la cola** (núcleo exacto en un punto
+    racional). Los datos del "núcleo" κ = (O₁, a, Q, S, T) quedan determinados, salvo un número finito
+    de opciones, y (L, M, D) recorren una curva.
+    - Fijar una coordenada de L, de M o de la recta de la cola conserva la dominancia (rango 14).
+    - Fijar cualquier dato del núcleo la pierde (rango 13). En particular, d₁ = constante (dirección de
+      la directriz) **no** es un corte transversal: eso explica el fallo de la primera monodromía.
+  - Estructura: E = Σ L_i M_j D_k C_ijk(t; κ) es **trilineal** en (L, M, D) (homogéneas). Fijada una
+    coordenada de L, D se elimina linealmente, y queda f ∈ span{g_1, g_2, g_3}(κ, L, M): 11 condiciones
+    para 11 incógnitas (8 del núcleo, 1 de L y 2 de M), con grado 5 en Q y S.
+  - Cortes especiales: Q = foco de la cabeza hace colapsar g a grado 5; S = foco pierde la dominancia
+    (rango 12/14).
+  - Grado de la fibra en el corte l₁ = constante: **no obtenido**
+    (`data/hybrid13_fibre_l1slice.txt`).
+    - El jacobiano numérico de HC en el punto de partida tiene dos valores singulares de 10⁻⁹ y 10⁻¹³
+      (frente a ~50), aunque el rango exacto en Python (`hybrid_chain.py`, mismo modelo y mismo corte)
+      es completo. HC no acepta el punto de partida y la monodromía no arranca.
+    - Discrepancia sin resolver: mal condicionamiento extremo, o una diferencia sutil entre el modelo
+      de Julia y el de Python. Hay que cotejarlos evaluando ambos en el mismo punto racional antes de
+      volver a intentarlo.
+  - **Estado: inversión NO conseguida.** Lo siguiente es reducir el sistema exactamente (eliminar D
+    por linealidad y M por la bilinealidad restante) y calcular el grado de la fibra con resultantes
+    módulo p, como en el proyecto hermano, en vez de con monodromía.
 - k = 4 (AL8, AL10, AL10): grado genuino 19, rango ≤ 17. No es dominante: tras un paso AL8, cada paso
   AL10 sube el grado en 6 pero sólo aporta 4 parámetros.
 

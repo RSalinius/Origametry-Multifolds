@@ -1,0 +1,11 @@
+┌ Warning: None of the provided solutions is a valid start solution (Newton's method did not converge).
+└ @ HomotopyContinuation C:\Users\Gamer\.julia\packages\HomotopyContinuation\o3niM\src\monodromy.jl:893
+rescaled: residual 3.627900068738334e-9 singular values 48.863480596032524 ... [3.558874734324626e-9, 1.2590129716187775e-13]
+start residual: 3.627900068738334e-9
+interp check: 3.5849801406730496e-14
+interp check: 5.3274720050446417e-14
+monodromy: 0 solutions in the slice fibre (l1 fixed); MonodromyStatistics
+ • tracked_loops → Base.Threads.Atomic{Int64}(0)
+ • tracking_failures → Base.Threads.Atomic{Int64}(0)
+ • solutions → Int64[]
+
