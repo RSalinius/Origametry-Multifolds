@@ -1,0 +1,385 @@
+[
+ {
+  "n": 3,
+  "folds": 1,
+  "coeffs": [
+   "2",
+   "-3",
+   "-3",
+   "2"
+  ],
+  "equations": 2,
+  "dof": 2,
+  "eq_labels": [
+   "AL6a(O,L1) on F1",
+   "AL6b(T,L2) on F1"
+  ],
+  "root_checks": [
+   {
+    "root": "2",
+    "all_eqs_zero": true,
+    "jac_rank": 3,
+    "n_vars": 3
+   },
+   {
+    "root": "-1",
+    "all_eqs_zero": true,
+    "jac_rank": 3,
+    "n_vars": 3
+   },
+   {
+    "root": "1/2",
+    "all_eqs_zero": true,
+    "jac_rank": 3,
+    "n_vars": 3
+   }
+  ],
+  "R_num_degree": 3,
+  "f_divides_R": true,
+  "extraneous_factor": "1",
+  "R_den_factors": [],
+  "roots_with_zero_bullet_segment": []
+ },
+ {
+  "n": 4,
+  "folds": 2,
+  "coeffs": [
+   "1",
+   "-5/3",
+   "-17/3",
+   "13/3",
+   "2"
+  ],
+  "equations": 4,
+  "dof": 4,
+  "eq_labels": [
+   "AL6a(O,L1) on F1",
+   "AL1  F1 perp F2",
+   "AL10 F1^F2 on l2",
+   "AL6b(T,L2) on F2"
+  ],
+  "root_checks": [
+   {
+    "root": "1",
+    "all_eqs_zero": true,
+    "jac_rank": 6,
+    "n_vars": 6
+   },
+   {
+    "root": "-2",
+    "all_eqs_zero": true,
+    "jac_rank": 6,
+    "n_vars": 6
+   },
+   {
+    "root": "3",
+    "all_eqs_zero": true,
+    "jac_rank": 6,
+    "n_vars": 6
+   },
+   {
+    "root": "-1/3",
+    "all_eqs_zero": true,
+    "jac_rank": 6,
+    "n_vars": 6
+   }
+  ],
+  "R_num_degree": 4,
+  "f_divides_R": true,
+  "extraneous_factor": "6",
+  "R_den_factors": [],
+  "roots_with_zero_bullet_segment": []
+ },
+ {
+  "n": 5,
+  "folds": 3,
+  "coeffs": [
+   "2",
+   "1",
+   "-15",
+   "5",
+   "13",
+   "-6"
+  ],
+  "equations": 6,
+  "dof": 6,
+  "eq_labels": [
+   "AL6a(O,L1) on F1",
+   "AL1  F1 perp F2",
+   "AL10 F1^F2 on l2",
+   "AL1  F2 perp F3",
+   "AL10 F2^F3 on l3",
+   "AL6b(T,L2) on F3"
+  ],
+  "root_checks": [
+   {
+    "root": "1",
+    "all_eqs_zero": true,
+    "jac_rank": 9,
+    "n_vars": 9
+   },
+   {
+    "root": "-1",
+    "all_eqs_zero": true,
+    "jac_rank": 9,
+    "n_vars": 9
+   },
+   {
+    "root": "2",
+    "all_eqs_zero": true,
+    "jac_rank": 9,
+    "n_vars": 9
+   },
+   {
+    "root": "-3",
+    "all_eqs_zero": true,
+    "jac_rank": 9,
+    "n_vars": 9
+   },
+   {
+    "root": "1/2",
+    "all_eqs_zero": true,
+    "jac_rank": 9,
+    "n_vars": 9
+   }
+  ],
+  "R_num_degree": 5,
+  "f_divides_R": true,
+  "extraneous_factor": "1/2",
+  "R_den_factors": [],
+  "roots_with_zero_bullet_segment": [
+   "-3"
+  ]
+ },
+ {
+  "n": 6,
+  "folds": 4,
+  "coeffs": [
+   "1",
+   "-3/2",
+   "-19/2",
+   "15/2",
+   "53/2",
+   "-6",
+   "-18"
+  ],
+  "equations": 8,
+  "dof": 8,
+  "eq_labels": [
+   "AL6a(O,L1) on F1",
+   "AL1  F1 perp F2",
+   "AL10 F1^F2 on l2",
+   "AL1  F2 perp F3",
+   "AL10 F2^F3 on l3",
+   "AL1  F3 perp F4",
+   "AL10 F3^F4 on l4",
+   "AL6b(T,L2) on F4"
+  ],
+  "root_checks": [
+   {
+    "root": "1",
+    "all_eqs_zero": true,
+    "jac_rank": 12,
+    "n_vars": 12
+   },
+   {
+    "root": "2",
+    "all_eqs_zero": true,
+    "jac_rank": 12,
+    "n_vars": 12
+   },
+   {
+    "root": "-1",
+    "all_eqs_zero": true,
+    "jac_rank": 12,
+    "n_vars": 12
+   },
+   {
+    "root": "-2",
+    "all_eqs_zero": true,
+    "jac_rank": 12,
+    "n_vars": 12
+   },
+   {
+    "root": "3",
+    "all_eqs_zero": true,
+    "jac_rank": 12,
+    "n_vars": 12
+   },
+   {
+    "root": "-3/2",
+    "all_eqs_zero": true,
+    "jac_rank": 12,
+    "n_vars": 12
+   }
+  ],
+  "R_num_degree": 6,
+  "f_divides_R": true,
+  "extraneous_factor": "2",
+  "R_den_factors": [],
+  "roots_with_zero_bullet_segment": []
+ },
+ {
+  "n": 7,
+  "folds": 5,
+  "coeffs": [
+   "2",
+   "-13",
+   "7",
+   "77",
+   "-77",
+   "-112",
+   "68",
+   "48"
+  ],
+  "equations": 10,
+  "dof": 10,
+  "eq_labels": [
+   "AL6a(O,L1) on F1",
+   "AL1  F1 perp F2",
+   "AL10 F1^F2 on l2",
+   "AL1  F2 perp F3",
+   "AL10 F2^F3 on l3",
+   "AL1  F3 perp F4",
+   "AL10 F3^F4 on l4",
+   "AL1  F4 perp F5",
+   "AL10 F4^F5 on l5",
+   "AL6b(T,L2) on F5"
+  ],
+  "root_checks": [
+   {
+    "root": "1",
+    "all_eqs_zero": true,
+    "jac_rank": 15,
+    "n_vars": 15
+   },
+   {
+    "root": "-2",
+    "all_eqs_zero": true,
+    "jac_rank": 15,
+    "n_vars": 15
+   },
+   {
+    "root": "4",
+    "all_eqs_zero": true,
+    "jac_rank": 15,
+    "n_vars": 15
+   },
+   {
+    "root": "3",
+    "all_eqs_zero": true,
+    "jac_rank": 15,
+    "n_vars": 15
+   },
+   {
+    "root": "-1",
+    "all_eqs_zero": true,
+    "jac_rank": 15,
+    "n_vars": 15
+   },
+   {
+    "root": "2",
+    "all_eqs_zero": true,
+    "jac_rank": 15,
+    "n_vars": 15
+   },
+   {
+    "root": "-1/2",
+    "all_eqs_zero": true,
+    "jac_rank": 15,
+    "n_vars": 15
+   }
+  ],
+  "R_num_degree": 7,
+  "f_divides_R": true,
+  "extraneous_factor": "1/2",
+  "R_den_factors": [],
+  "roots_with_zero_bullet_segment": []
+ },
+ {
+  "n": 8,
+  "folds": 6,
+  "coeffs": [
+   "1",
+   "-19/3",
+   "-10",
+   "94",
+   "9",
+   "-337",
+   "80",
+   "748/3",
+   "-80"
+  ],
+  "equations": 12,
+  "dof": 12,
+  "eq_labels": [
+   "AL6a(O,L1) on F1",
+   "AL1  F1 perp F2",
+   "AL10 F1^F2 on l2",
+   "AL1  F2 perp F3",
+   "AL10 F2^F3 on l3",
+   "AL1  F3 perp F4",
+   "AL10 F3^F4 on l4",
+   "AL1  F4 perp F5",
+   "AL10 F4^F5 on l5",
+   "AL1  F5 perp F6",
+   "AL10 F5^F6 on l6",
+   "AL6b(T,L2) on F6"
+  ],
+  "root_checks": [
+   {
+    "root": "1",
+    "all_eqs_zero": true,
+    "jac_rank": 18,
+    "n_vars": 18
+   },
+   {
+    "root": "5",
+    "all_eqs_zero": true,
+    "jac_rank": 18,
+    "n_vars": 18
+   },
+   {
+    "root": "-2",
+    "all_eqs_zero": true,
+    "jac_rank": 18,
+    "n_vars": 18
+   },
+   {
+    "root": "2",
+    "all_eqs_zero": true,
+    "jac_rank": 18,
+    "n_vars": 18
+   },
+   {
+    "root": "-3",
+    "all_eqs_zero": true,
+    "jac_rank": 18,
+    "n_vars": 18
+   },
+   {
+    "root": "4",
+    "all_eqs_zero": true,
+    "jac_rank": 18,
+    "n_vars": 18
+   },
+   {
+    "root": "1/3",
+    "all_eqs_zero": true,
+    "jac_rank": 18,
+    "n_vars": 18
+   },
+   {
+    "root": "-1",
+    "all_eqs_zero": true,
+    "jac_rank": 18,
+    "n_vars": 18
+   }
+  ],
+  "R_num_degree": 8,
+  "f_divides_R": true,
+  "extraneous_factor": "6",
+  "R_den_factors": [],
+  "roots_with_zero_bullet_segment": []
+ }
+]
