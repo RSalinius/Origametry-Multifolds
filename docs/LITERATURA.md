@@ -45,6 +45,18 @@ Búsqueda en arXiv y web, 2026-11-29 (subagente; anexo completo con marcas de ve
 - Menores: Lee–Kang 2025 (survey), Hull 2011 (Beloch–Lill), Alperin 2000 (jerarquía de cuerpos),
   Ghourabi–Kasem–Kaliszyk 2013, Niijima 2023, Boulay et al. arXiv:2609.14912 (Lean, 1 pliegue).
 
+## Prioridad de R4 (k_n ≤ ⌊n/2⌋) — búsqueda dirigida, 2026-11-29
+
+Detalle en `PRIORIDAD_raw.md`.
+- **Fuentes revisadas:** Alperin–Lang; König–Nedrenco (Forum Geom. 16 (2016) 193–205, venue ya
+  verificado); Lucero 2018 y 2019; Chow–Fan; Lee–Kang 2025 (sólo el resumen); la tesis de Nedrenco
+  (Würzburg 2022, sólo 1 pliegue); citas de König–Nedrenco (Lucero 2019, Nedrenco 2018, Friedman
+  2018); y arXiv 2020–2026 (multifold / two-fold / Lill).
+- **Resultado:** nadie usa AL10 con dos rectas distintas ni da una construcción en la que un pliegue
+  absorba dos giros de Lill. **R4 parece nuevo para k general.**
+- No es nuevo para k = 2 (Nishimura) ni es la mejor cota para n = 6 y 7 (König–Nedrenco, genérico).
+- Sin verificar: los "cited by" de Alperin–Lang y un PDF japonés de RIMS.
+
 ## Grado resolvente (lado algebraico, sin origami)
 
 Wolfson, arXiv:2001.06515; Farb–Wolfson, arXiv:1803.04063; Sutherland, arXiv:2107.08139;

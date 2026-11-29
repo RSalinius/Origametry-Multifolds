@@ -155,5 +155,14 @@ pendiente de una revisión cuidadosa.
   - Si se admite la recta del infinito como pliegue, aparece una componente espuria de dimensión
     positiva: un pliegue igual a la recta del infinito anula AL1, AL10 y AL6. No es un pliegue, y la
     Def. 13 de Alperin–Lang ("finite region of the plane") la excluye.
-- Novedad: la búsqueda bibliográfica (2026-11-29) no encontró nada mejor que n − 2 para n general.
-  Conviene una búsqueda dirigida (AL10 con L_1 ≠ L_2, "2k+1") antes de afirmar prioridad.
+- **Prioridad** (búsqueda dirigida 2026-11-29; `PRIORIDAD_raw.md` y `LITERATURA.md`):
+  - No se encontró ningún precedente para k general. Alperin–Lang definen AL10 con L_1, L_2
+    generales y listan AL16ab10a, pero no dan su grado y sólo lo usan con L_1 = L_2.
+  - Formulación honesta: **primera mejora de n − 2 válida para todo n**. No es la mejor cota en todos
+    los n:
+    - n = 5 ya se conocía con 2 pliegues (Nishimura; Lucero). Lo nuestro es otra prueba, con otro axioma.
+    - Para n = 6 y 7, König–Nedrenco resuelven la séptica genérica con 2 pliegues, mientras R4 da 3
+      pliegues para toda séptica.
+  - Sin verificar: la lista de citas de Alperin–Lang (Semantic Scholar limitó las peticiones), un
+    PDF de RIMS Kôkyûroku que no se pudo extraer y una quíntica de 4 pliegues atribuida a Ghourabi
+    et al., vista sólo de segunda mano.
