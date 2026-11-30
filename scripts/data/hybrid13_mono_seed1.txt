@@ -1,0 +1,9 @@
+residual 2.9846534784639685e-14  cond 3.101551189030913e6  sv [0.00012581157811744314, 6.896191616382371e-5, 8.165788516505938e-7]
+monodromy: 24439 solutions; MonodromyStatistics
+ • tracked_loops → Base.Threads.Atomic{Int64}(25765)
+ • tracking_failures → Base.Threads.Atomic{Int64}(11320)
+ • solutions → [1, 1, 1]
+
+distinct cores: 21566
+real solutions: 83
+julia exit 0

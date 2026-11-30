@@ -234,7 +234,31 @@ F_k cumple AL6.
     - Discrepancia sin resolver: mal condicionamiento extremo, o una diferencia sutil entre el modelo
       de Julia y el de Python. Hay que cotejarlos evaluando ambos en el mismo punto racional antes de
       volver a intentarlo.
-  - **Estado: inversión NO conseguida.** Lo siguiente es reducir el sistema exactamente (eliminar D
+  - **Cotejo resuelto** (`hybrid13_exact.py`, puerto exacto del `elim` de Julia): con l₁ fijo el
+    rango exacto es 14/14 (corte transversal). Con d₁ fijo es 13/14, porque el núcleo de la fibra mueve
+    (l₁, l₂, m₁, m₂, w_D) y no d₁. Tras equilibrar, el jacobiano exacto tiene número de condición
+    ~10⁶. El fallo de HC venía de la escala y del punto de partida complejo, no del modelo.
+  - **Núcleo fijo, exacto:** fijado el núcleo verdadero y l₁, la base de Gröbner en
+    (l₂, m₁, m₂, w_D, λ) da λ raíz de (λ − 1)·(cúbica irreducible) y el resto racional en λ. Hay
+    **4 soluciones por núcleo, construibles con 1 pliegue** (la cúbica se resuelve con Beloch). E es
+    divisible por s para todo (L, M, w_D). Todo depende, pues, del **número N_núcleo de núcleos κ por
+    cada f y de su grupo de Galois**: si contiene primos > 3, el híbrido no se puede invertir con 1
+    pliegue (por ninguna elección de corte), y si no, sí.
+  - **Monodromía equilibrada** (`hybrid13_export_start.py`, `hc/hybrid13_mono.jl`,
+    `data/hybrid13_mono_seed1.txt`), partiendo del punto racional exacto, número de condición 3·10⁶:
+    - Tras 45 min, **24 439 soluciones distintas** en el corte l₁ = 7/10, todas en una sola órbita de
+      monodromía (se parte de una sola solución). **Sin saturar** (seguía creciendo) y con 44 % de
+      caminos fallidos. 83 soluciones reales.
+    - A 4 soluciones por núcleo, eso supone **N_núcleo ≳ 6 100** núcleos distintos por f. El recuento
+      directo con redondeo a 6 cifras da 21 566, inflado por ruido numérico.
+    - NUMÉRICO, no certificado; cota inferior.
+  - **Consecuencia (no demostrada):** los datos del núcleo son una función algebraica de f de grado
+    ≥ ~6 000, transitiva. Para invertir con 1 pliegue, su grupo de Galois tendría que ser un
+    {2,3}-grupo. El tamaño no lo excluye (podría ser 2^a·3^b), pero con grupo simétrico, lo esperable
+    para una fibra genérica, queda excluido. Ver el grupo con certificados de Dedekind es inviable con
+    N ≳ 6 000 por métodos exactos.
+  - **Estado: inversión NO conseguida, y muy improbable por esta vía.** El híbrido de 3 pliegues sólo
+    demuestra dominancia sobre el grado 13. Lo siguiente es reducir el sistema exactamente (eliminar D
     por linealidad y M por la bilinealidad restante) y calcular el grado de la fibra con resultantes
     módulo p, como en el proyecto hermano, en vez de con monodromía.
 - k = 4 (AL8, AL10, AL10): grado genuino 19, rango ≤ 17. No es dominante: tras un paso AL8, cada paso
