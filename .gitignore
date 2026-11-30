@@ -1,8 +1,8 @@
-__pycache__/
-*.pyc
 *.aux
 *.log
 *.out
-*.toc
+*.pyc
 *.synctex.gz
+*.toc
 .lake/
+__pycache__/

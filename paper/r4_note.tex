@@ -1,0 +1,332 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\AL}[1]{\mathrm{AL}#1}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Pol}{\mathcal{P}}
+
+\title[$k$ folds solve degree $2k+1$]{Multifold origami: $k$ simultaneous folds solve equations of degree $2k+1$}
+\author{[Author]}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+Alperin and Lang showed that $n-2$ simultaneous folds suffice to find the real roots of any
+polynomial equation of degree $n$, and Hull asked (Open Problem~4.2 of \emph{Origametry}) whether a
+better bound $k_n<n-2$ can be found. We show that $k$ simultaneous folds suffice for every real
+equation of degree at most $2k+1$, hence $k_n\le\lfloor n/2\rfloor$ for all $n$. The construction
+uses only two-fold alignments from the Alperin--Lang list: point-to-line alignments ($\AL{6}$) on the
+first and last fold, and between consecutive folds a perpendicularity ($\AL{1}$) together with the
+alignment $\AL{10}$ with two \emph{distinct} lines. Alperin and Lang used $\AL{10}$ only with equal
+lines; allowing distinct lines doubles the number of free parameters per fold. The data are rational
+in the coefficients. For $k=2$ we recover, with a different two-fold axiom, Nishimura's theorem that
+two-fold origami solves all quintics. We also observe, with computer assistance, that within the
+natural ``linear'' framework of the construction the rate of two degrees per fold cannot be improved
+by more than one degree.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{$k$-fold} is an origami operation in which $k$ creases are made simultaneously so that a
+prescribed set of alignments holds \cite{AlperinLang2009,Hull2020}. Alperin and Lang classified the
+two-fold alignments $\AL{1}$--$\AL{10}$ and proved, using Lill's method \cite{Lill1867}:
+
+\begin{theorem}[{Alperin--Lang \cite[Thm.~1]{AlperinLang2009}; Hull \cite[Thm.~4.6]{Hull2020}}]
+Every polynomial equation of degree $n$ with real solutions can be solved by an $(n-2)$-fold.
+\end{theorem}
+
+In their construction the creases are the inner segments of the Lill path; consecutive creases are
+perpendicular ($\AL{1}$) and meet on a side of the Lill polygon ($\AL{10}$ with $L_1=L_2$), and the
+first and last creases fold a point onto a line ($\AL{6}$). They conjectured this to be optimal for a
+general polynomial. Hull asks:
+
+\begin{quote}
+\textbf{Open Problem 4.2} \cite{Hull2020}. Can a better bound be found on multifold origami than that
+given in Theorem~4.6? That is, can some $k_n$ be found so that any polynomial equation of degree $n$
+with real solutions can be solved with a $k_n$-fold, where $k_n<n-2$?
+\end{quote}
+
+For specific degrees the bound had been beaten: every quintic is solvable by one two-fold axiom
+(Nishimura \cite{Nishimura2015}; explicit formulas by Lucero \cite{Lucero2018}), and a \emph{generic}
+septic is solvable by a two-fold (König--Nedrenco \cite{KonigNedrenco2016}). Lucero
+\cite{Lucero2019} restates the general bound as ``$n$ folds solve degree $\le n+2$'' and remarks that
+it is only sufficient. We are not aware of an improvement valid for all $n$.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge1$ and let $f\in\R[x]$ be a nonzero polynomial of degree at most $2k+1$. There is a $k$-fold
+axiom built from the alignments $\AL{6}$, $\AL{1}$ and $\AL{10}$, with data (points and lines) whose
+directions are rational and whose coordinates lie in $\Q(\text{coefficients of }f)$, such that its
+real solutions (with non-vertical first crease) are in bijection with the real roots of $f$; the root
+is the slope parameter of the first crease.
+\end{theorem}
+
+\begin{corollary}\label{cor:kn}
+$k_n\le\lceil (n-1)/2\rceil=\lfloor n/2\rfloor$ for every $n\ge2$. In particular $k_n<n-2$ for all
+$n\ge5$.
+\end{corollary}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$n$ & 4 & 5 & 6 & 7 & 8 & 9 & $n$\\
+\midrule
+Alperin--Lang ($n-2$) & 2 & 3 & 4 & 5 & 6 & 7 & $n-2$\\
+Theorem~\ref{thm:main} ($\lfloor n/2\rfloor$) & 2 & 2 & 3 & 3 & 4 & 4 & $\lfloor n/2\rfloor$\\
+\bottomrule
+\end{tabular}
+\caption{Number of simultaneous folds. For generic septics two folds suffice \cite{KonigNedrenco2016}.}
+\end{table}
+
+\section{Notation and the alignments used}
+
+A line is written $n\cdot X+w=0$ with normal $n\in\R^2\setminus\{0\}$ and offset $w$; $\rho_F$ denotes
+the reflection in the line $F$. We use three of the Alperin--Lang alignments \cite[Fig.~4]{AlperinLang2009}:
+\begin{itemize}[leftmargin=2em]
+\item $\AL{1}$: $\rho_{F_a}(F_b)=F_b$, i.e.\ $F_a\perp F_b$;
+\item $\AL{6}$: $\rho_{F}(P)\in L$ (fold the point $P$ onto the line $L$; $F$ is tangent to the parabola with focus $P$ and directrix $L$);
+\item $\AL{10}$: $\rho_{F_b}(F_a\cap L_1)\in L_2$ (the ``virtual point'' $F_a\cap L_1$ is folded by $F_b$ onto $L_2$).
+\end{itemize}
+Alperin and Lang define $\AL{10}$ for arbitrary $L_1,L_2$ but use only $L_1=L_2$, where the alignment
+says that $F_a\cap F_b\in L_1$.
+
+\begin{definition}[The axiom $\mathcal{A}_k$]
+Creases $F_1,\dots,F_k$; data: a point $O_h$ and a line $H$; lines $L_j,M_j$ ($1\le j\le k-1$); a
+point $O_t$ and a line $T$. Alignments:
+\begin{gather*}
+\rho_{F_1}(O_h)\in H,\qquad \rho_{F_k}(O_t)\in T,\\
+F_j\perp F_{j+1}\quad\text{and}\quad \rho_{F_{j+1}}(F_j\cap L_j)\in M_j\qquad(1\le j<k).
+\end{gather*}
+These are $1+2(k-1)+1=2k$ conditions for the $2k$ degrees of freedom of $k$ lines. For $k=1$ this is
+Beloch's fold (two $\AL{6}$'s on one crease), and for $k=2$ it is the two-fold axiom
+$\AL{1}6ab10a$ of the Alperin--Lang list.
+\end{definition}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Let $J(a,b)=(-b,a)$. Put $n_1=(x,1)$, $n_{j+1}=Jn_j$, and $\nu=|n_j|^2=1+x^2$. If $F_1$ is not
+vertical its normal is proportional to $n_1$ for a unique $x\in\R$, and by $\AL{1}$ the normal of
+$F_j$ is then proportional to $n_j$. So the real solutions with non-vertical $F_1$ are the pairs
+$(x;w_1,\dots,w_k)$, $F_j\colon n_j\cdot X+w_j=0$, satisfying the remaining $k+1$ alignments. Once $x$ is
+fixed, these are \emph{linear} in the offsets.
+
+\begin{lemma}[$\AL{6}$]\label{lem:al6}
+Let $F\colon n\cdot X+w=0$. Then $\rho_F(O)\in\{n_H\cdot X+w_H=0\}$ if and only if
+\[
+2(n_H\cdot n)\,w=\nu\,(n_H\cdot O+w_H)-2(n\cdot O)(n_H\cdot n).
+\]
+\end{lemma}
+
+\begin{proof}
+$\rho_F(O)=O-2\nu^{-1}(n\cdot O+w)\,n$; substitute in the equation of $H$ and multiply by $\nu$.
+\end{proof}
+
+\begin{lemma}[$\AL{1}+\AL{10}$]\label{lem:al10}
+Let $F\colon n\cdot X+w=0$ and $F'\colon n'\cdot X+w'=0$ with $n'=Jn$, and let $L\colon
+n_L\cdot X+w_L=0$, $M\colon n_M\cdot X+w_M=0$ with $n_L\cdot n'\ne0$. Then
+$\rho_{F'}(F\cap L)\in M$ if and only if
+\[
+D\,w'=Q\,w+\nu\,\beta,\qquad
+\begin{aligned}
+D&=2(n_L\cdot n')(n_M\cdot n'),\\
+Q&=-\bigl[(n_M\cdot n)(n_L\cdot n')+(n_M\cdot n')(n_L\cdot n)\bigr],\\
+\beta&=(n_M\cdot n')\,w_L+(n_L\cdot n')\,w_M .
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+Write $P=F\cap L$ in the orthogonal basis $n,n'$: $P=\nu^{-1}(-w\,n+\pi\,n')$ with $\pi=n'\cdot P$.
+The condition $n_L\cdot P=-w_L$ gives $\pi(n_L\cdot n')=w(n_L\cdot n)-\nu w_L$. Since
+$\rho_{F'}(P)=P-2\nu^{-1}(\pi+w')n'$, the condition $n_M\cdot\rho_{F'}(P)+w_M=0$ becomes, after
+multiplying by $\nu$,
+\[
+-w(n_M\cdot n)-\pi(n_M\cdot n')+\nu w_M-2w'(n_M\cdot n')=0 .
+\]
+Multiplying by $n_L\cdot n'$ and substituting $\pi(n_L\cdot n')$ gives the claim.
+\end{proof}
+
+Here $n_L\cdot n'$ and $n_M\cdot n'$ are linear forms in $x$ (their zeros are the slopes for which
+$F'$ is perpendicular to $L$, resp.\ $M$), $D$ and $Q$ are quadratic and depend only on the
+\emph{directions} of $L,M$, while $\beta$ is linear in $x$ and linear in the \emph{offsets}
+$w_L,w_M$. If $L\nparallel M$ then $n_L\cdot n'$ and $n_M\cdot n'$ are linearly independent, so
+$\beta$ ranges over the space $\Pol_1$ of polynomials of degree $\le1$ as $(w_L,w_M)$ vary. Likewise,
+in Lemma~\ref{lem:al6} the right-hand side is
+$\nu c-2(n\cdot O)(n_H\cdot n)$ with $c=n_H\cdot O+w_H$ and $n\cdot O$ an arbitrary linear form, so it
+ranges over $\Pol_2$ provided $n_H\cdot n\nmid\nu$, which holds for any real $n_H$.
+
+\begin{lemma}[coprimality]\label{lem:coprime}
+With $n=(x,1)$ or $(1,-x)$ and real $n_L,n_M\neq0$:
+\begin{enumerate}[label=(\alph*)]
+\item $\gcd(Q,\nu)=1$;
+\item $\gcd(Q,D)=1$ if and only if $L\nparallel M$;
+\item for a finite set $Z\subset\C$, $Q(z)\ne0$ for all $z\in Z$ for all directions $(n_L,n_M)$ outside
+a proper Zariski-closed subset.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) At $x=\pm i$ we have $n'=\pm i\,n$, so $Q=\mp2i(n_M\cdot n)(n_L\cdot n)$, and
+$n_L\cdot n\neq0$ because $n_L$ is real and nonzero. (One finds $\operatorname{Res}(Q,\nu)=4|n_L|^2|n_M|^2$.)
+(b) At a zero of $n_L\cdot n'$ we have $n\parallel n_L$ and $Q=-(n_M\cdot n')(n_L\cdot n)$, which vanishes
+only if $n_M\cdot n'=0$ too, i.e.\ $n_L\parallel n_M$; symmetrically for $n_M\cdot n'$.
+(c) For fixed $z$, $Q(z)$ is a nonzero bilinear form in $(n_L,n_M)$ (take $n_L=n_M=u$ with
+$(u\cdot n(z))(u\cdot n'(z))\ne0$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemmas~\ref{lem:al6} and~\ref{lem:al10}, the alignments read
+\[
+\Delta_1w_1=q_1,\qquad D_jw_{j+1}=Q_jw_j+\nu\beta_j\ (1\le j<k),\qquad 2(n_T\cdot n_k)\,w_k=q_T,
+\]
+with $\Delta_1=2(n_H\cdot n_1)$ of degree $\le1$, $q_1,q_T\in\Pol_2$, $\beta_j\in\Pol_1$, all
+depending linearly on the offset data, and $D_j,Q_j$ quadratic depending on directions only. Define
+$\Delta_{j+1}=D_j\Delta_j$ and $N_1=q_1$, $N_{j+1}=Q_jN_j+\nu\beta_j\Delta_j$. Then
+$\deg\Delta_j\le2j-1$, $\deg N_j\le2j$, and whenever $\Delta_j(x)\ne0$ the first $j$ relations say exactly
+$w_j=N_j/\Delta_j$. The last alignment then holds if and only if
+\[
+E(x):=2(n_T\cdot n_k)\,N_k-q_T\,\Delta_k=0,\qquad \deg E\le2k+1 .
+\]
+\emph{Surjectivity.} Choose the directions successively: $n_H$ arbitrary; $L_j\nparallel M_j$ such that
+$Q_j$ has no common zero with $\nu\Delta_j$ (possible by Lemma~\ref{lem:coprime}); and $n_T$ such that
+$n_T\cdot n_k$ is a non-constant linear form that does not vanish at the zeros of $\Delta_k$. We claim that, as the offset data vary,
+$N_j$ ranges over all of $\Pol_{2j}$. For $j=1$ this was shown above. If it holds for $j$, then $N_{j+1}$
+ranges over $Q_j\Pol_{2j}+\nu\Delta_j\Pol_1$. The sum is direct: $Q_jA=\nu\Delta_jB$ with $\gcd(Q_j,\nu\Delta_j)=1$
+forces $Q_j\mid B$, hence $B=0$ as $\deg B\le1<2$. So its dimension is $(2j+1)+2=\dim\Pol_{2j+2}$. Finally
+$E$ ranges over $(n_T\cdot n_k)\Pol_{2k}+\Delta_k\Pol_2$. The first summand consists of all multiples
+of the linear form $n_T\cdot n_k$ in $\Pol_{2k+1}$, and $\Delta_k$ does not vanish at its zero, so the sum is
+$\Pol_{2k+1}$. Since $E$ is linear in the offset data, the map ``offset data $\mapsto E$'' is a
+surjective linear map with coefficients in $\Q(\text{directions})$. So for the given $f$ there are
+offset data in $\Q(\text{coefficients of }f)$ with $E=f$.
+
+\emph{Solutions.} Choose the directions moreover so that none of the finitely many real roots of $f$
+is a zero of $\Delta_k$ or of $n_T\cdot n_k$; this excludes finitely many values at each step. For a real
+root $x_0$, $w_j=N_j(x_0)/\Delta_j(x_0)$ are real and are the unique offsets satisfying all
+alignments. In particular $F_j\cap L_j$ exists, since $n_{L_j}\cdot n_{j+1}$ divides $D_j$. Conversely, a
+real solution with non-vertical $F_1$ has the above form and satisfies $E(x)=f(x)=0$. Since $f\neq0$
+the solution set is finite. The root $x_0$ is recovered from $F_1$ by single folds, as the slope of
+$F_1$ is $-x_0$.
+\end{proof}
+
+\begin{remark}
+If $\deg f<2k+1$, a configuration with vertical $F_1$ (``$x=\infty$'') may also satisfy the
+alignments. It is a single additional solution and does not affect the statement.
+\end{remark}
+
+\section{Examples}
+
+\begin{example}[$k=1$]
+$\mathcal{A}_1$ is Beloch's fold, which solves cubics \cite{Hull2011}.
+\end{example}
+
+\begin{example}[$x^5=2$ with two folds]\label{ex:quintic}
+Take the creases $F_1\colon xX+Y+w_1=0$ and $F_2\colon -X+xY+w_2=0$, so $F_1\perp F_2$ for every $x$, and
+the data
+\begin{gather*}
+O_h=(\tfrac14,1),\quad H\colon y=\tfrac12;\qquad L\colon x=0,\quad M\colon x-2y=\tfrac12;\\
+O_t=(0,1),\quad T\colon y=0 .
+\end{gather*}
+The head and tail alignments give $w_1=(x^2-x-3)/4$ and $w_2=-(x^2-1)/(2x)$, and the eliminant is
+$E=8(x^5-2)$. So the unique real solution has $x_0=\sqrt[5]{2}$: folding $O_h$ onto $H$ with $F_1$,
+$O_t$ onto $T$ with $F_2$, keeping $F_1\perp F_2$ and folding the point $F_1\cap L$ by $F_2$ onto $M$, constructs
+the fifth root of $2$. All three alignments vanish exactly at $x_0$ (checked in
+$\Q(\sqrt[5]{2})$, script \texttt{r4\_example\_quintic.py}).
+\end{example}
+
+\section{Remarks}
+
+\subsection*{Why distinct lines matter}
+With $L=M$ in Lemma~\ref{lem:al10}, $\beta=2(n_L\cdot n')w_L$ and $D=2(n_L\cdot n')^2$ share the
+factor $n_L\cdot n'$. After cancelling, each crease contributes one new coefficient and one degree: this
+is the Horner/Lill recursion of Alperin--Lang, giving degree $k+2$. With $L\ne M$ each crease
+contributes two coefficients and two degrees.
+
+\subsection*{Optimality within the linear framework}
+Call a $k$-fold \emph{linear} if the directions of all creases are determined by one slope parameter
+$x$ through $\AL{1}$ (or are constant, through $\AL{2}$), and every other alignment is linear in the
+offsets once the directions are fixed. Then the eliminant is the determinant of a $(k+1)\times(k+1)$
+matrix of polynomials in $x$. For every two-fold alignment of the Alperin--Lang list between
+perpendicular, parallel or constant-direction creases, the corresponding row has degree $\le2$ in $x$
+(computer enumeration). Hence $\deg E\le2k+2$: linear $k$-folds cannot solve degree $2k+3$, and
+Theorem~\ref{thm:main} is optimal among them up to one degree. An exhaustive search for $k=2$, and a
+random sample of $3000$ out of $72\,792$ configurations for $k=3$, found no linear axiom reaching
+degree $2k+2$.
+
+\subsection*{Beyond the linear framework}
+König and Nedrenco's axiom $\AL{6}ab8$ is nonlinear (the second crease is the perpendicular bisector
+of a point and the reflection of another point in the first crease) and reaches degree $7$ with two
+folds for generic septics. Chains of such steps double the degree at each step but add only four
+parameters. Numerically, a three-fold hybrid ($\AL{6}$, $\AL{8}$, $\AL{1}+\AL{10}$, $\AL{6}$) is
+dominant onto degree-$13$ polynomials, but inverting it requires an algebraic function of degree
+$\gtrsim6000$ (monodromy, not certified). So we do not expect it to be single-fold invertible.
+
+\subsection*{A lower bound}
+If a $k$-fold step only produces field extensions of degree at most $N_k$, a tower of such steps has
+Galois closure whose composition factors are subquotients of $S_{N_k}$. Solving a polynomial with
+Galois group $S_n$ requires $A_n$ as a composition factor, so $N_k\ge n$. With a Bézout bound
+$N_k\le\delta^{2k}$ for the degree $\delta$ of the alignment equations, this gives
+$k_n\ge\log n/(2\log\delta)$. The rigorous value of $\delta$ for the Alperin--Lang alignments is not
+established here. The order of $k_n$ thus lies between $c\log n$ and $n/2$.
+
+\subsection*{Open questions}
+(1) Is $k_n\le\lfloor n/2\rfloor$ sharp for some $n\ge6$ (beyond generic septics)? (2) Is there a
+family of $k$-folds with controlled (e.g.\ rational or low-degree) inversion and asymptotic rate
+greater than two degrees per fold? (3) Determine $\delta$ and sharpen the logarithmic lower bound.
+
+\section*{Computational verification}
+The scripts are in the project repository. \texttt{al10\_chain.py} checks surjectivity of the linear map
+``data $\mapsto E$'' (rank $2k+2$) and $\deg E=2k+1$ for $k=1,\dots,6$.
+\texttt{al10\_proof\_check.py} and \texttt{r4\_formulas\_check.py} check Lemmas~\ref{lem:al6}--\ref{lem:coprime}
+symbolically. \texttt{al10\_verify.py} constructs rational data for polynomials of degrees $5,6,7,9$ with
+known rational roots. It verifies every alignment exactly at every root with an independent geometric
+implementation, and checks that the Jacobian of the full system in all line coordinates is
+nonsingular there. \texttt{rows\_enum.py}, \texttt{rows\_degree\_bound.py} and \texttt{search\_linear.py}
+support the optimality remark.
+
+\begin{thebibliography}{99}
+\bibitem{AlperinLang2009} R.~C. Alperin and R.~J. Lang, \emph{One-, two-, and multi-fold origami axioms},
+in: Origami$^4$, A~K~Peters, 2009, 371--393.
+\bibitem{Beloch1936} M.~P. Beloch, \emph{Sul metodo del ripiegamento della carta per la risoluzione dei
+problemi geometrici}, Periodico di Mat.\ (4) 16 (1936), 104--108.
+\bibitem{ChowFan2009} T.~Y. Chow and C.~K. Fan, \emph{The power of multifolds: folding the algebraic
+closure of the rational numbers}, in: Origami$^4$, A~K~Peters, 2009; arXiv:0808.1517.
+\bibitem{Hull2011} T.~C. Hull, \emph{Solving cubics with creases: the work of Beloch and Lill}, Amer.\
+Math.\ Monthly 118 (2011), 307--315.
+\bibitem{Hull2020} T.~C. Hull, \emph{Origametry: Mathematical Methods in Paper Folding}, Cambridge
+University Press, 2020.
+\bibitem{KonigNedrenco2016} J.~König and D.~Nedrenco, \emph{Septic equations are solvable by 2-fold
+origami}, Forum Geom.\ 16 (2016), 193--205; arXiv:1504.07090.
+\bibitem{Lill1867} E.~Lill, \emph{Résolution graphique des équations numériques de tous les degrés à
+une seule inconnue}, Nouv.\ Ann.\ Math.\ (2) 6 (1867), 359--362.
+\bibitem{Lucero2018} J.~C. Lucero, \emph{Geometric solution of a quintic equation by two-fold origami},
+Int.\ J.\ Geom.\ 7 (2018), 61--68; arXiv:1801.07460.
+\bibitem{Lucero2019} J.~C. Lucero, \emph{Division of an angle into equal parts and construction of regular
+polygons by multi-fold origami}, Forum Geom.\ 19 (2019), 45--52; arXiv:1902.01649.
+\bibitem{Nishimura2015} Y.~Nishimura, \emph{Solving quintic equations by two-fold origami}, Forum Math.\ 27
+(2015), 1379--1387.
+\end{thebibliography}
+
+\end{document}
