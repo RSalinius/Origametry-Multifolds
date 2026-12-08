@@ -57,6 +57,19 @@ Detalle en `PRIORIDAD_raw.md`.
 - No es nuevo para k = 2 (Nishimura) ni es la mejor cota para n = 6 y 7 (König–Nedrenco, genérico).
 - Sin verificar: los "cited by" de Alperin–Lang y un PDF japonés de RIMS.
 
+## Revisada sin utilidad directa
+
+- **O'Rourke**, *The Mathematics of Origami*, Cambridge University Press 2026, DOI
+  10.1017/9781009687362 (copia local `Lean Origami/docs/The Mathematics of Origami.pdf`, revisada el
+  2026-12-08).
+  - Trata plegado de sellos y mapas, vértices planos (Maekawa, Kawasaki), NP-dureza y
+    Turing-completitud del plegado plano, origami rígido, diseño (círculos y ríos), Fold & 1-Cut,
+    pliegues curvos, autoplegado y ORIGAMIZER.
+  - **No trata construcciones geométricas**: no aparecen los axiomas de Huzita, Beloch, Lill,
+    multipliegues ni ecuaciones.
+  - Sus problemas abiertos (2.1, 2.2, 4.1, 7.1, 8.1) son de plegado plano o curvo. No aporta nada al
+    OP 4.2.
+
 ## Grado resolvente (lado algebraico, sin origami)
 
 Wolfson, arXiv:2001.06515; Farb–Wolfson, arXiv:1803.04063; Sutherland, arXiv:2107.08139;
