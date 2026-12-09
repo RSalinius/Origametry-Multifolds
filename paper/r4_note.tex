@@ -346,6 +346,17 @@ solutions, or alignments composing reflections in several creases) the lower bou
 family of $k$-folds with controlled (e.g.\ rational or low-degree) inversion and asymptotic rate
 greater than two degrees per fold? (3) Close the gap between $\log_{16}n$ and $n/2$.
 
+\section*{Formal verification}
+The construction and Theorem~\ref{thm:main} have been formalised in Lean~4 with Mathlib (directory
+\texttt{lean/} of the repository; no \texttt{sorry}, only the standard axioms). The formal statement
+\texttt{R4\_explicit\_roots} reads as follows. Fix the directions $n_H=(1,-2)$, $n_{L_j}=(-1,2)$,
+$n_{M_j}=(2,1)$, $n_T=(1,1)$. For every $k$ and every $f\in\R[x]$ of degree $\le2k+3$ there are offset
+data such that the eliminant of the $(k+1)$-fold is $f$. Moreover, at every real root
+$x_0\notin\{2,-\tfrac12\}$ of $f$, the creases $F_j\colon n_j(x_0)\cdot X+N_j(x_0)/\Delta_j(x_0)=0$
+satisfy every alignment ($\AL{6}$ at both ends, $\AL{1}$ and $\AL{10}$ at each step). The non-degeneracy
+hypotheses are discharged for this choice of directions by explicit Bézout certificates. Lemmas~5
+and~6 are formalised over an arbitrary field.
+
 \section*{Computational verification}
 The scripts are in the project repository. \texttt{al10\_chain.py} checks surjectivity of the linear map
 ``data $\mapsto E$'' (rank $2k+2$) and $\deg E=2k+1$ for $k=1,\dots,6$.

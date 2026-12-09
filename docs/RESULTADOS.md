@@ -216,6 +216,37 @@ pendiente de una revisión cuidadosa.
     PDF de RIMS Kôkyûroku que no se pudo extraer y una quíntica de 4 pliegues atribuida a Ghourabi
     et al., vista sólo de segunda mano.
 
+### R4 en Lean 4 / Mathlib — formalizado, 2026-12-09
+
+Proyecto `lean/` (toolchain v4.37.0-rc1; Mathlib copiado localmente del proyecto hermano, sin
+descargas). `lake build` sin errores ni `sorry`. `#print axioms` de los teoremas principales sólo
+muestra `propext`, `Classical.choice` y `Quot.sound`.
+
+- `SpanInduction.lean`: el núcleo algebraico.
+  - `step_surj`: Q de grado 2 coprimo con R da Q·P_{m+1} + R·P_2 = P_{m+3}.
+  - `chain_surj`: los N_j recorren P_{2j+2}.
+  - `tail_surj`: en la cola basta una constante.
+  - `eliminant_surj`: el eliminante recorre P_{2k+3} (k pasos, k + 1 pliegues).
+- `AlignmentFormulas.lean`: Lemas 5 y 6 de la nota (`al6_iff`, `al10_iff`), como identidades sobre
+  cualquier cuerpo con las fórmulas explícitas de reflexión e intersección.
+- `Construction.lean`: la construcción concreta sobre ℝ[X].
+  - `head_span` y `step_span`: los datos recorren P_2 y P_1.
+  - `R4_surj`: forma polinómica, con las hipótesis genéricas explícitas.
+  - `R4_solution`: forma geométrica. En cada raíz real con denominadores no nulos, los pliegues
+    F_j : n_j(x₀)·X + N_j(x₀)/Δ_j(x₀) = 0 cumplen AL6 en la cabeza, AL1 + AL10 en cada paso y AL6
+    en la cola.
+- `Instance.lean`: **sin hipótesis.** Con las direcciones hd = (1, −2), L = (−1, 2), M = (2, 1) y
+  τ = (1, 1), todas las hipótesis se verifican para todo k, con certificados de Bézout enteros
+  (`scripts/lean_certificates.py`).
+  - **`R4_explicit`**: para todo k, todo f ∈ ℝ[X] de grado ≤ 2k + 3 es el eliminante del (k + 1)-fold.
+  - **`R4_explicit_roots`**: además, en toda raíz real x₀ ∉ {2, −1/2} de f, los pliegues cumplen
+    todas las alineaciones. Los dos valores excluidos se evitan trasladando f.
+- No formalizado:
+  - el lema de coprimalidad genérica (Lema 7(c)), innecesario gracias a `Instance.lean`;
+  - la cota inferior (R2'), que requiere el Bézout refinado y la irreducibilidad de Hilbert, ausentes
+    en Mathlib en esta forma;
+  - la caracterización de que *toda* solución real proviene de una raíz.
+
 ## R5. ¿Ritmo mayor que 2 por pliegue? — 2026-11-29
 
 **Dos nociones de "resolver".** (i) *Inversión lineal*: E es lineal en los datos, así que para cada f

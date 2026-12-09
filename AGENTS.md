@@ -67,8 +67,8 @@ T = P_{n+1}; bala X_k = P_k − x·b_{k−1}·d_k (Horner b_0 = c_0, b_k = x b_{
 - Julia 1.13 + HomotopyContinuation.jl: escribir siempre archivos `.jl` (PowerShell rompe las comillas
   de `julia -e`). La monodromía/HC es numérica: no la presentes como certificada.
 - MiKTeX disponible para LaTeX.
-- **No** crear proyecto Lean/Mathlib sin proponerlo antes (caché de varios GB). Pedir permiso antes de
-  cualquier descarga o instalación.
+- Proyecto Lean ya creado en `lean/` (Mathlib copiado del proyecto hermano, sin descargas). Pedir permiso
+  antes de cualquier descarga o instalación.
 - No modificar nada en el repositorio de Lean Origami.
 - Commits directos a `master` cuando el usuario lo pida; sin PRs.
 - Lecturas extensas y ejecuciones largas: delegar en subagentes; ejecuciones > 2 min en segundo plano.
@@ -80,4 +80,7 @@ T = P_{n+1}; bala X_k = P_k − x·b_{k−1}·d_k (Horner b_0 = c_0, b_k = x b_{
 - `scripts/al10_chain.py`, `al10_proof_check.py`, `al10_verify.py`, `al10_export_hc.py` — R4.
 - `scripts/export_hc.py`, `scripts/hc/*.jl` — recuento numérico de soluciones complejas.
 - `scripts/data/` — salidas JSON.
+- `lean/` — formalización Lean 4/Mathlib de R4 (`OrigamiMultifold/*.lean`; Mathlib copiado localmente en
+  `lean/.lake`, no versionado). Compilar con `cd lean; lake build`.
+- `paper/r4_note.tex` — nota con R4 y la cota inferior.
 - `docs/` — literatura, resultados, plan.

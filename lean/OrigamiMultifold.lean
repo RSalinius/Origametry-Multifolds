@@ -1,2 +1,4 @@
 import OrigamiMultifold.SpanInduction
 import OrigamiMultifold.AlignmentFormulas
+import OrigamiMultifold.Construction
+import OrigamiMultifold.Instance
