@@ -74,6 +74,55 @@ Vale tanto para un único k-fold como para pasos iterados (la definición de Luc
 - Formalizable en Lean reutilizando la idea de `prime_le_of_inTower` (proponerlo antes de crear el
   proyecto).
 
+### R2' — versión rigurosa (2026-12-09)
+
+Script: `scripts/al_degrees.py` (exacto); citas en `docs/CITAS_cota_inferior.md`.
+
+**δ = 4 (exacto).** En las coordenadas de recta de Alperin–Lang ((X, Y) ↔ xX + yY + 1 = 0;
+el origen se aparta de los pliegues de un paso con una traslación racional), tras quitar
+denominadores, los grados totales en las coordenadas de los pliegues son:
+
+| Grado | Alineaciones |
+|---|---|
+| 1 | A4, A5, AL2, AL3 |
+| 2 | A1, A2, A3, AL1, AL6 |
+| 3 | AL4, AL5, AL10 |
+| 4 | AL7, AL8, AL9 |
+
+Quitar denominadores |n|² conserva toda solución regular con |n|² ≠ 0.
+
+**Modelo M.**
+- *Paso de k pliegues sobre F ⊂ ℝ:* datos en F; 2k ecuaciones de la lista {A1–A5, AL1–AL10} en las
+  2k coordenadas de los pliegues; el paso produce una solución real **regular** (jacobiano no
+  singular). Es el criterio de Alperin–Lang, que descartan las combinaciones sin 4 valores singulares
+  no nulos, y lo cumplen las construcciones de R4.
+- *Construcción:* sucesión finita de pasos con ≤ k pliegues, más intersecciones de rectas (grado 1).
+
+**Proposición (exacta en el modelo M).**
+(i) Cada paso de k pliegues da una extensión de grado ≤ 4^{2k} = 16^k.
+(ii) Si las construcciones con pasos de ≤ k pliegues resuelven toda ecuación de grado n con raíces
+reales sobre ℚ, entonces 16^k ≥ n. Es decir, **k_n ≥ ⌈log₁₆ n⌉**.
+
+*Demostración.*
+(i) Una solución regular es un punto aislado de la variedad compleja. Gal(F̄/F) permuta los puntos
+aislados, y su número es ≤ ∏ grados ≤ 4^{2k} por el Bézout refinado (Fulton, *Intersection Theory*,
+Ex. 8.4.6 y Thm. 12.3, en versión afín por homogeneización). Así, [F(solución) : F] ≤ 16^k.
+(ii) Sea f ∈ ℚ[x] de grado n, con n raíces reales y grupo Sₙ. Existe: se toma g = Tₙ + εx (Chebyshev
+perturbado), que es de Morse y tal que g − t tiene n raíces reales para t en un intervalo I. Por
+Serre, *Topics in Galois Theory*, Thm. 4.4.1, Gal(g − T / ℚ(T)) = Sₙ. Por la irreducibilidad de
+Hilbert (Prop. 3.3.5 y Prop. 3.4.3), un intervalo no cabe en un conjunto delgado, así que hay t ∈ I ∩ ℚ
+con grupo Sₙ. Una raíz x de f está en una torre con pasos de grado ≤ N = 16^k. El grupo de la
+clausura normal tiene una serie subnormal cuyos factores son subgrupos de productos de subgrupos de
+S_N. Aₙ (n ≥ 5) es factor de composición, así que es factor de composición de un H ≤ S_N, y
+n!/2 ≤ N!. Como (n − 1)! < n!/2, se concluye N ≥ n. ∎
+
+**Observaciones.**
+- La escala de k_n queda entre **log₁₆ n** y **n/2** (R4), ambas cotas demostradas en sus modelos.
+- Fuera del modelo M (soluciones no regulares, o alineaciones que componen reflexiones en varios
+  pliegues) la cota no está demostrada. La Def. 13 de Alperin–Lang es más laxa que M.
+- Con la cota computacional de 21 soluciones para los 2FA (no es un teorema), el argumento por
+  factores de composición da que 2 pliegues no resuelven el grado general n ≥ 22, en vez de n ≥ 23.
+
 ## R3. Tramos de longitud cero (coeficientes nulos) — exacto (álgebra elemental), 2026-11-29
 
 Si c_k = 0 para k en un tramo, entonces P_k = P_{k+1} = A y b_k = x·b_{k−1}, y de la fórmula del

@@ -41,7 +41,8 @@ first and last fold, and between consecutive folds a perpendicularity ($\AL{1}$)
 alignment $\AL{10}$ with two \emph{distinct} lines. Alperin and Lang used $\AL{10}$ only with equal
 lines; allowing distinct lines doubles the number of free parameters per fold. The data are rational
 in the coefficients. For $k=2$ we recover, with a different two-fold axiom, Nishimura's theorem that
-two-fold origami solves all quintics. We also observe, with computer assistance, that within the
+two-fold origami solves all quintics. In a model where each step produces a regular solution we also prove the lower
+bound $k_n\ge\lceil\log_{16}n\rceil$. We also observe, with computer assistance, that within the
 natural ``linear'' framework of the construction the rate of two degrees per fold cannot be improved
 by more than one degree.
 \end{abstract}
@@ -283,18 +284,67 @@ parameters. Numerically, a three-fold hybrid ($\AL{6}$, $\AL{8}$, $\AL{1}+\AL{10
 dominant onto degree-$13$ polynomials, but inverting it requires an algebraic function of degree
 $\gtrsim6000$ (monodromy, not certified). So we do not expect it to be single-fold invertible.
 
-\subsection*{A lower bound}
-If a $k$-fold step only produces field extensions of degree at most $N_k$, a tower of such steps has
-Galois closure whose composition factors are subquotients of $S_{N_k}$. Solving a polynomial with
-Galois group $S_n$ requires $A_n$ as a composition factor, so $N_k\ge n$. With a Bézout bound
-$N_k\le\delta^{2k}$ for the degree $\delta$ of the alignment equations, this gives
-$k_n\ge\log n/(2\log\delta)$. The rigorous value of $\delta$ for the Alperin--Lang alignments is not
-established here. The order of $k_n$ thus lies between $c\log n$ and $n/2$.
+\section{A logarithmic lower bound}
+
+We work in the following model, which is the one used by Alperin and Lang to enumerate their
+axioms (they discard combinations whose Jacobian at a solution is singular) and which the
+construction of Theorem~\ref{thm:main} satisfies. A \emph{$k$-fold step over a field $F\subset\R$}
+has data with coordinates in $F$ and imposes $2k$ alignments from the Alperin--Lang lists
+($A1$--$A5$ for one crease, $\AL{1}$--$\AL{10}$ for pairs of creases). It produces a real solution
+that is \emph{regular}, i.e.\ the Jacobian of the $2k$ equations in the $2k$ coordinates of the
+creases is nonsingular there. A \emph{construction} is a finite sequence of steps with at most $k$
+creases each, together with intersections of lines.
+
+We use the line coordinates of Alperin--Lang: $(X,Y)$ stands for the line $xX+yY+1=0$. A rational
+translation moves the origin off the finitely many creases of a step. After clearing the
+denominators $X^2+Y^2$, which keeps every regular solution regular, the alignment equations have the
+following total degrees in the coordinates of the creases:
+\begin{itemize}[leftmargin=2em]
+\item degree $1$: $A4$, $A5$, $\AL{2}$, $\AL{3}$;
+\item degree $2$: $A1$, $A2$, $A3$, $\AL{1}$, $\AL{6}$;
+\item degree $3$: $\AL{4}$, $\AL{5}$, $\AL{10}$;
+\item degree $4$: $\AL{7}$, $\AL{8}$, $\AL{9}$.
+\end{itemize}
+(Computed with \texttt{al\_degrees.py}.)
+
+\begin{proposition}\label{prop:lower}
+In this model:
+\begin{enumerate}[label=(\roman*)]
+\item a $k$-fold step over $F$ produces creases whose coordinates generate an extension of $F$ of
+degree at most $4^{2k}=16^k$;
+\item if constructions with steps of at most $k$ creases solve every polynomial equation of degree
+$n\ge5$ over $\Q$ with real roots, then $16^k\ge n$, i.e.\ $k_n\ge\lceil\log_{16}n\rceil$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) A regular solution is an isolated point of the complex solution variety. $\mathrm{Gal}(\bar F/F)$
+permutes the isolated points, and by the refined Bézout theorem there are at most
+$\prod\deg\le4^{2k}$ of them \cite[Ex.~8.4.6, Thm.~12.3]{Fulton}. (Fulton states it projectively; the
+affine version follows by homogenising, since isolated affine points are $0$-dimensional components of
+the projective intersection.)
+
+(ii) First, there is a polynomial $f\in\Q[x]$ of degree $n$ with $n$ real roots and Galois group
+$S_n$. Take $g=T_n+\varepsilon x$, a perturbed Chebyshev polynomial. For small generic $\varepsilon$
+it is a Morse polynomial, and $g-t$ has $n$ real roots for all $t$ in an interval $I$. By
+\cite[Thm.~4.4.1]{Serre}, $g-T$ has Galois group $S_n$ over $\Q(T)$. By Hilbert's irreducibility
+theorem in the form \cite[Prop.~3.3.5, Prop.~3.4.3]{Serre}, an interval is not contained in a thin
+set, so some $t\in I\cap\Q$ gives $f=g-t$ with group $S_n$.
+
+A root of $f$ lies in a tower of extensions of degree $\le N=16^k$. The Galois group of the normal
+closure of such a tower has a subnormal series whose factors embed in products of subgroups of $S_N$.
+Hence, by Jordan--Hölder, each composition factor is a composition factor of a subgroup of $S_N$. Since
+$A_n$ is a composition factor of $S_n$, we get $n!/2\le N!$. As $(n-1)!<n!/2$ for $n\ge3$, this forces
+$N\ge n$.
+\end{proof}
+
+Thus $\lceil\log_{16}n\rceil\le k_n\le\lfloor n/2\rfloor$ in this model. Outside it (non-regular
+solutions, or alignments composing reflections in several creases) the lower bound is not proved.
 
 \subsection*{Open questions}
 (1) Is $k_n\le\lfloor n/2\rfloor$ sharp for some $n\ge6$ (beyond generic septics)? (2) Is there a
 family of $k$-folds with controlled (e.g.\ rational or low-degree) inversion and asymptotic rate
-greater than two degrees per fold? (3) Determine $\delta$ and sharpen the logarithmic lower bound.
+greater than two degrees per fold? (3) Close the gap between $\log_{16}n$ and $n/2$.
 
 \section*{Computational verification}
 The scripts are in the project repository. \texttt{al10\_chain.py} checks surjectivity of the linear map
@@ -313,6 +363,7 @@ in: Origami$^4$, A~K~Peters, 2009, 371--393.
 problemi geometrici}, Periodico di Mat.\ (4) 16 (1936), 104--108.
 \bibitem{ChowFan2009} T.~Y. Chow and C.~K. Fan, \emph{The power of multifolds: folding the algebraic
 closure of the rational numbers}, in: Origami$^4$, A~K~Peters, 2009; arXiv:0808.1517.
+\bibitem{Fulton} W.~Fulton, \emph{Intersection Theory}, 2nd ed., Springer, 1998.
 \bibitem{Hull2011} T.~C. Hull, \emph{Solving cubics with creases: the work of Beloch and Lill}, Amer.\
 Math.\ Monthly 118 (2011), 307--315.
 \bibitem{Hull2020} T.~C. Hull, \emph{Origametry: Mathematical Methods in Paper Folding}, Cambridge
@@ -325,6 +376,7 @@ une seule inconnue}, Nouv.\ Ann.\ Math.\ (2) 6 (1867), 359--362.
 Int.\ J.\ Geom.\ 7 (2018), 61--68; arXiv:1801.07460.
 \bibitem{Lucero2019} J.~C. Lucero, \emph{Division of an angle into equal parts and construction of regular
 polygons by multi-fold origami}, Forum Geom.\ 19 (2019), 45--52; arXiv:1902.01649.
+\bibitem{Serre} J.-P. Serre, \emph{Topics in Galois Theory}, 2nd ed., A~K~Peters, 2008.
 \bibitem{Nishimura2015} Y.~Nishimura, \emph{Solving quintic equations by two-fold origami}, Forum Math.\ 27
 (2015), 1379--1387.
 \end{thebibliography}

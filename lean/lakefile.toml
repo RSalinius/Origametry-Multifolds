@@ -1,0 +1,10 @@
+name = "OrigamiMultifold"
+version = "0.1.0"
+defaultTargets = ["OrigamiMultifold"]
+
+[[lean_lib]]
+name = "OrigamiMultifold"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"

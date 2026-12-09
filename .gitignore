@@ -6,3 +6,4 @@
 *.toc
 .lake/
 __pycache__/
+lean/.lake/
