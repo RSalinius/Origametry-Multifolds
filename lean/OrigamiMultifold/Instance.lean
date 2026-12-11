@@ -147,4 +147,25 @@ theorem R4_explicit_roots (k : ℕ) (f : ℝ[X]) (hf : f ∈ degreeLT ℝ (2 * k
   exact R4_solution k d₀ cH oH wL wM cT oT x₀ (by rw [hE]; exact hx)
     (fun j _ => d₀_Δ_eval j x₀ h2 h12)
 
+/-- **R4, unconditional converse.** If `d₀.E k … = f`, every real configuration satisfying all the
+alignments (with the points `F_j ∩ L_j` defined) has slope parameter a root of `f`. -/
+theorem R4_explicit_converse (k : ℕ) (f : ℝ[X]) (cH : ℝ) (oH : ℝ × ℝ) (wL wM : ℕ → ℝ) (cT : ℝ)
+    (oT : ℝ × ℝ) (hE : d₀.E k cH oH wL wM cT oT = f) (x₀ : ℝ) (w : ℕ → ℝ)
+    (hhead : d₀.hd.1 * refl₁ (n₁ 0 x₀) (n₂ 0 x₀) (w 0) oH.1 oH.2 +
+        d₀.hd.2 * refl₂ (n₁ 0 x₀) (n₂ 0 x₀) (w 0) oH.1 oH.2 +
+          (cH - (d₀.hd.1 * oH.1 + d₀.hd.2 * oH.2)) = 0)
+    (hmeet : ∀ j < k, n₁ j x₀ * (d₀.L j).2 - n₂ j x₀ * (d₀.L j).1 ≠ 0)
+    (hstep : ∀ j < k, (d₀.M j).1 * refl₁ (n₁ (j + 1) x₀) (n₂ (j + 1) x₀) (w (j + 1))
+          (meet₁ (n₁ j x₀) (n₂ j x₀) (w j) (d₀.L j).1 (d₀.L j).2 (wL j))
+          (meet₂ (n₁ j x₀) (n₂ j x₀) (w j) (d₀.L j).1 (d₀.L j).2 (wL j)) +
+        (d₀.M j).2 * refl₂ (n₁ (j + 1) x₀) (n₂ (j + 1) x₀) (w (j + 1))
+          (meet₁ (n₁ j x₀) (n₂ j x₀) (w j) (d₀.L j).1 (d₀.L j).2 (wL j))
+          (meet₂ (n₁ j x₀) (n₂ j x₀) (w j) (d₀.L j).1 (d₀.L j).2 (wL j)) + wM j = 0)
+    (htail : d₀.τ.1 * refl₁ (n₁ k x₀) (n₂ k x₀) (w k) oT.1 oT.2 +
+        d₀.τ.2 * refl₂ (n₁ k x₀) (n₂ k x₀) (w k) oT.1 oT.2 +
+          (cT - (d₀.τ.1 * oT.1 + d₀.τ.2 * oT.2)) = 0) :
+    f.eval x₀ = 0 := by
+  rw [← hE]
+  exact (R4_converse k d₀ cH oH wL wM cT oT x₀ w hhead hmeet hstep htail).2.2
+
 end OrigamiMultifold

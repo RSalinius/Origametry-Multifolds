@@ -247,6 +247,37 @@ muestra `propext`, `Classical.choice` y `Quot.sound`.
     en Mathlib en esta forma;
   - la caracterización de que *toda* solución real proviene de una raíz.
 
+### R4 — correcciones tras la revisión del profesor (2026-12-11)
+
+Fuente: `Downloads/feedback_ricardo.txt`, §1. Todo está aplicado en `paper/r4_note.tex`.
+
+- **1.1 (hueco):** la suma directa Q_j·P_{2j} + νΔ_j·P_1 necesita deg Q_j = 2 exactamente; el
+  coeficiente de x² es ∓(l₁m₂ + l₂m₁). Se añade a la elección genérica (deg Q_j = deg D_j = 2) como
+  Lema 7(c). El 7(d) admite z = ∞. En Lean ya era una hipótesis (`hQ`), verificada en `Instance.lean`.
+- **1.2 (hueco):** recíproco sin divisiones (Lema 8): en cualquier solución, N_j(x) = Δ_j(x)·w_j y
+  E(x) = Δ_k(x)·(t·w_k − q_T) = 0. Se adopta la convención de que el punto virtual F_j ∩ L_j debe
+  existir. **Formalizado:** `R4_converse` y `R4_explicit_converse` (sólo axiomas estándar).
+- **1.3:** pliegue vertical, tratado con la pendiente homogénea (x : y). Sólo hay solución vertical si
+  deg f < 2k + 1, y es única si Δ_k(∞) ≠ 0. No formalizado.
+- **1.4:** Proposición 9: 𝒜_k es un axioma de k pliegues. Es finito; es minimal, porque es regular en
+  raíces simples (sistema triangular); y es no separable (recuento ≤ 2|S| − 1).
+- **1.5:** en el borrador de Alperin–Lang no hay una tabla de los 489 axiomas. Sólo dan complejidades
+  de AL3ab*, AL3a6b* y AL6ab*. AL16ab10a aparece sólo para la cuártica, con L₁ = L₂ y sin grado. La
+  nota reconoce que k = 2 puede estar implícito en su enumeración; la aportación es la cadena para
+  todo k. Queda pendiente consultar la versión publicada.
+- **1.6:** el modelo de la cota inferior usa soluciones "aisladas" en vez de "regulares", con la
+  salvedad explícita sobre las soluciones aisladas en ℝ pero no en ℂ. Se dice que se permiten torres y
+  se añade el Apéndice A con la derivación a mano de los grados. La cita de Serre se reformula: Thm.
+  4.4.1 y las estimaciones de conteo de §3.4.
+- **1.7:** la optimalidad lineal queda marcada como "observación computacional" y el híbrido de grado
+  13 como "numérico".
+- **1.8:** el resumen y la introducción precisan el alcance de Lean (direcciones fijas, ambos
+  sentidos, sin el caso vertical).
+- **Nuevo ejemplo k = 3** (`scripts/r4_example_septic.py`): f = x⁷ − x − 1 (grupo S₇) con 3 pliegues y
+  datos enteros. E = 540000·f exactamente; residuos < 2·10⁻¹³ en la raíz real. Comparación con
+  König–Nedrenco: ellos usan 2 pliegues, sólo para la séptica genérica y con una ecuación auxiliar
+  cuártica; aquí son 3 pliegues, para toda séptica y con datos racionales.
+
 ## R5. ¿Ritmo mayor que 2 por pliegue? — 2026-11-29
 
 **Dos nociones de "resolver".** (i) *Inversión lineal*: E es lineal en los datos, así que para cada f

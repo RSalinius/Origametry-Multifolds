@@ -393,4 +393,72 @@ theorem R4_solution (k : ℕ) (d : Dirs) (cH : ℝ) (oH : ℝ × ℝ) (wL wM : �
     rw [hsq]
     linear_combination hE'
 
+/-! ### Converse: every solution comes from a root (no spurious solutions) -/
+
+/-- **R4, converse.** Let `(x₀; w_0, …, w_k)` be any real configuration with non-vertical `F_0`
+satisfying all the alignments, where each point `F_j ∩ L_j` exists (`n_j(x₀)·J n_L ≠ 0`). Then,
+with no division, `N_j(x₀) = Δ_j(x₀) w_j` for all `j ≤ k`, hence `E(x₀) = 0`; and the offsets are
+forced wherever `Δ_j(x₀) ≠ 0`. -/
+theorem R4_converse (k : ℕ) (d : Dirs) (cH : ℝ) (oH : ℝ × ℝ) (wL wM : ℕ → ℝ) (cT : ℝ)
+    (oT : ℝ × ℝ) (x₀ : ℝ) (w : ℕ → ℝ)
+    (hhead : d.hd.1 * refl₁ (n₁ 0 x₀) (n₂ 0 x₀) (w 0) oH.1 oH.2 +
+        d.hd.2 * refl₂ (n₁ 0 x₀) (n₂ 0 x₀) (w 0) oH.1 oH.2 +
+          (cH - (d.hd.1 * oH.1 + d.hd.2 * oH.2)) = 0)
+    (hmeet : ∀ j < k, n₁ j x₀ * (d.L j).2 - n₂ j x₀ * (d.L j).1 ≠ 0)
+    (hstep : ∀ j < k, (d.M j).1 * refl₁ (n₁ (j + 1) x₀) (n₂ (j + 1) x₀) (w (j + 1))
+          (meet₁ (n₁ j x₀) (n₂ j x₀) (w j) (d.L j).1 (d.L j).2 (wL j))
+          (meet₂ (n₁ j x₀) (n₂ j x₀) (w j) (d.L j).1 (d.L j).2 (wL j)) +
+        (d.M j).2 * refl₂ (n₁ (j + 1) x₀) (n₂ (j + 1) x₀) (w (j + 1))
+          (meet₁ (n₁ j x₀) (n₂ j x₀) (w j) (d.L j).1 (d.L j).2 (wL j))
+          (meet₂ (n₁ j x₀) (n₂ j x₀) (w j) (d.L j).1 (d.L j).2 (wL j)) + wM j = 0)
+    (htail : d.τ.1 * refl₁ (n₁ k x₀) (n₂ k x₀) (w k) oT.1 oT.2 +
+        d.τ.2 * refl₂ (n₁ k x₀) (n₂ k x₀) (w k) oT.1 oT.2 +
+          (cT - (d.τ.1 * oT.1 + d.τ.2 * oT.2)) = 0) :
+    (∀ j ≤ k, (d.N cH oH wL wM j).eval x₀ = (d.Δ j).eval x₀ * w j) ∧
+      (∀ j ≤ k, (d.Δ j).eval x₀ ≠ 0 → w j = (d.N cH oH wL wM j).eval x₀ / (d.Δ j).eval x₀) ∧
+      (d.E k cH oH wL wM cT oT).eval x₀ = 0 := by
+  have hN : ∀ j ≤ k, (d.N cH oH wL wM j).eval x₀ = (d.Δ j).eval x₀ * w j := by
+    intro j
+    induction j with
+    | zero =>
+      intro _
+      have h := (al6_iff _ _ _ _ _ _ _ _ (ν_pos 0 x₀)).mp hhead
+      have hsq := congrArg (eval x₀) (nrm_sq 0)
+      simp only [eval_add, eval_pow, νX, eval_X, eval_one] at hsq
+      simp only [Dirs.Δ, Dirs.N, chainΔ, chainN, Dirs.Δ0, Dirs.N0, eval_mul, eval_sub,
+        eval_ofNat, eval_C, eval_dot, νX, eval_add, eval_pow, eval_X, eval_one]
+      simp only [n₁, n₂] at h ⊢
+      rw [← hsq]
+      linear_combination -h
+    | succ j ih =>
+      intro hj
+      have ihj := ih (Nat.le_of_succ_le hj)
+      have hns := n_succ j x₀
+      have h := hstep j hj
+      rw [hns.1, hns.2, al10_iff _ _ _ _ _ _ _ _ _ _ (ν_pos j x₀) (hmeet j hj)] at h
+      have hsq := congrArg (eval x₀) (nrm_sq j)
+      simp only [eval_add, eval_pow, νX, eval_X, eval_one] at hsq
+      have hN1 : (d.N cH oH wL wM (j + 1)).eval x₀ = (d.Q j).eval x₀ *
+          (d.N cH oH wL wM j).eval x₀ + νX.eval x₀ * (d.β wL wM j).eval x₀ * (d.Δ j).eval x₀ := by
+        simp [Dirs.N, Dirs.Δ, chainN]
+      have hΔ1 : (d.Δ (j + 1)).eval x₀ = (d.D j).eval x₀ * (d.Δ j).eval x₀ := by
+        simp [Dirs.Δ, chainΔ]
+      rw [hN1, hΔ1, ihj]
+      simp only [Dirs.D, Dirs.Q, Dirs.β, νX, eval_mul, eval_add, eval_neg, eval_ofNat, eval_C,
+        eval_dot, eval_pow, eval_X, eval_one, hns.1, hns.2]
+      simp only [n₁, n₂] at h hsq ⊢
+      rw [← hsq]
+      linear_combination (-(eval x₀ (d.Δ j))) * h
+  refine ⟨hN, fun j hj hΔ => by rw [hN j hj]; field_simp, ?_⟩
+  have hNk := hN k le_rfl
+  have h := (al6_iff _ _ _ _ _ _ _ _ (ν_pos k x₀)).mp htail
+  have hsq := congrArg (eval x₀) (nrm_sq k)
+  simp only [eval_add, eval_pow, νX, eval_X, eval_one] at hsq
+  simp only [Dirs.E, eval_sub, eval_mul, hNk]
+  simp only [Dirs.t, Dirs.qT, νX, eval_mul, eval_sub, eval_ofNat, eval_C, eval_dot, eval_add,
+    eval_pow, eval_X, eval_one]
+  simp only [n₁, n₂] at h hsq ⊢
+  rw [← hsq]
+  linear_combination (eval x₀ (d.Δ k)) * h
+
 end OrigamiMultifold
