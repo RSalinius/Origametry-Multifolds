@@ -62,8 +62,11 @@ Every polynomial equation of degree $n$ with real solutions can be solved by an 
 
 In their construction the creases are the inner segments of the Lill path; consecutive creases are
 perpendicular ($\AL{1}$) and meet on a side of the Lill polygon ($\AL{10}$ with $L_1=L_2$), and the
-first and last creases fold a point onto a line ($\AL{6}$). They conjectured this to be optimal for a
-general polynomial. Hull asks:
+first and last creases fold a point onto a line ($\AL{6}$). An earlier preprint of their paper
+conjectured that $n-2$ is the minimum for a general polynomial \cite{AlperinLangPre}. The published
+version instead remarks that it would be interesting to know whether equations solvable by radicals
+can be solved with fewer than $n-2$ folds, ``certainly true for $n=4$ and unknown for $n=5$''
+\cite[p.~391]{AlperinLang2009}. Hull asks:
 
 \begin{quote}
 \textbf{Open Problem 4.2} \cite{Hull2020}. Can a better bound be found on multifold origami than that
@@ -105,12 +108,13 @@ Theorem~\ref{thm:main} ($\lfloor n/2\rfloor$) & 2 & 2 & 3 & 3 & 4 & 4 & $\lfloor
 \end{table}
 
 \emph{Credit and scope.} For $k=2$ the axiom $\mathcal{A}_2$ is the two-fold axiom $\AL{1}6ab10a$,
-which appears (with generic data) in the Alperin--Lang enumeration of $489$ two-fold axioms. The
-version of their paper available to us reports complexities only for some families (the families
-$\AL{3}ab*$, $\AL{3}a6b*$ and $\AL{6}ab*$). It mentions $\AL{1}6ab10a$ only for the quartic, with $L_1=L_2$. So the
-case $k=2$ (quintics) may be implicit in their computations, and it is in any case covered by
-Nishimura's theorem. Our contribution is the chain $\mathcal{A}_k$ for every $k$, its exact analysis,
-and the resulting bound for all $n$.
+which appears (with generic data) in the Alperin--Lang enumeration of $489$ two-fold axioms. Their
+complete listing of these axioms \cite[pp.~382--383]{AlperinLang2009} gives only names; complexities
+are reported only for the families $\AL{3}ab*$, $\AL{3}a6b*$ and $\AL{6}ab*$ \cite[pp.~385--386]{AlperinLang2009}.
+$\AL{1}6ab10a$ is mentioned only once, for the quartic, with $L_1=L_2$ \cite[p.~387]{AlperinLang2009},
+and no degree is given for it. So the case $k=2$ (quintics) may be implicit in their computations,
+and it is in any case covered by Nishimura's theorem. Our contribution is the chain $\mathcal{A}_k$ for
+every $k$, its exact analysis, and the resulting bound for all $n$.
 
 \emph{Status of the claims.} Theorem~\ref{thm:main} has a complete proof on paper (Sections~3--4). It
 is formalised in Lean~4 for one explicit choice of directions, in both directions
@@ -547,6 +551,8 @@ These agree with the computation in \texttt{al\_degrees.py}.
 \begin{thebibliography}{99}
 \bibitem{AlperinLang2009} R.~C. Alperin and R.~J. Lang, \emph{One-, two-, and multi-fold origami axioms},
 in: Origami$^4$, A~K~Peters, 2009, 371--393.
+\bibitem{AlperinLangPre} R.~C. Alperin and R.~J. Lang, \emph{One-, two-, and multi-fold origami axioms},
+preprint, \url{https://langorigami.com/wp-content/uploads/2015/09/o4_multifold_axioms.pdf}.
 \bibitem{Beloch1936} M.~P. Beloch, \emph{Sul metodo del ripiegamento della carta per la risoluzione dei
 problemi geometrici}, Periodico di Mat.\ (4) 16 (1936), 104--108.
 \bibitem{ChowFan2009} T.~Y. Chow and C.~K. Fan, \emph{The power of multifolds: folding the algebraic

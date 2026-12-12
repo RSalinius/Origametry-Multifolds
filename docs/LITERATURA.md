@@ -10,7 +10,11 @@ Búsqueda en arXiv y web, 2026-11-29 (subagente; anexo completo con marcas de ve
 2. La pregunta literal "¿k_n < n − 2?" ya tiene respuesta afirmativa para **n = 5** (k_5 = 2) y, para
    polinomios **genéricos**, para **n = 7** (2 pliegues en vez de 5); de ahí también n = 6
    (multiplicar por un factor lineal racional), con la misma salvedad de genericidad. Alperin–Lang
-   conjeturaron que n − 2 era óptimo: esa conjetura es falsa.
+   conjeturaron que n − 2 era óptimo, pero sólo en un preprint antiguo (langorigami.com,
+   o4_multifold_axioms.pdf, p. 22). La versión publicada (*Origami⁴*, p. 391) sustituye esa frase por
+   "it would be interesting to know if equations of degree n that can be solved by radicals can be
+   solved in general using less than n − 2 folds… true for n = 4 and unknown for n = 5". La conjetura
+   del preprint es falsa para n = 5.
 3. Ningún trabajo relaciona el origami con el grado resolvente o con transformaciones de Tschirnhaus;
    Nishimura y König–Nedrenco sólo normalizan el polinomio (traslación, escala) antes de ajustarlo.
 
@@ -56,6 +60,17 @@ Detalle en `PRIORIDAD_raw.md`.
   absorba dos giros de Lill. **R4 parece nuevo para k general.**
 - No es nuevo para k = 2 (Nishimura) ni es la mejor cota para n = 6 y 7 (König–Nedrenco, genérico).
 - Sin verificar: los "cited by" de Alperin–Lang y un PDF japonés de RIMS.
+
+## Versión publicada de Alperin–Lang (revisada 2026-12-12)
+
+*Origami⁴* (R. J. Lang, ed., A K Peters 2009), capítulo en pp. 371–393. Hay copia local en
+`docs/Lang R.J.-Origami 4.pdf`, excluida de git por ser una obra con copyright.
+- **Lista de los 489 axiomas** (pp. 382–383): sólo nombres, sin grados.
+- **Complejidades** (pp. 385–386): sólo para AL3ab*, AL3a6b* y AL6ab*.
+- **AL16ab10a** aparece sólo en p. 387, para la cuártica (L₁ = L₂ = BC), sin grado.
+- **Errata de §8.1** (p. 390): las dos condiciones AL10 siguen intercambiadas, igual que en el
+  borrador.
+- **Sin conjetura de optimalidad:** ver el punto 2 de la conclusión.
 
 ## Revisada sin utilidad directa
 

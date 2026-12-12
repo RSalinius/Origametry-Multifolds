@@ -264,7 +264,10 @@ Fuente: `Downloads/feedback_ricardo.txt`, §1. Todo está aplicado en `paper/r4_
 - **1.5:** en el borrador de Alperin–Lang no hay una tabla de los 489 axiomas. Sólo dan complejidades
   de AL3ab*, AL3a6b* y AL6ab*. AL16ab10a aparece sólo para la cuártica, con L₁ = L₂ y sin grado. La
   nota reconoce que k = 2 puede estar implícito en su enumeración; la aportación es la cadena para
-  todo k. Queda pendiente consultar la versión publicada.
+  todo k. **Cerrado (2026-12-12) con la versión publicada** (*Origami⁴*, pp. 382–387): la lista de
+  489 axiomas sólo da nombres y no hay grado para AL16ab10a. La nota cita las páginas exactas. De
+  paso se corrigió la frase "They conjectured this to be optimal": la conjetura sólo está en el
+  preprint antiguo de langorigami.com; la versión publicada plantea una pregunta (p. 391).
 - **1.6:** el modelo de la cota inferior usa soluciones "aisladas" en vez de "regulares", con la
   salvedad explícita sobre las soluciones aisladas en ℝ pero no en ℂ. Se dice que se permiten torres y
   se añade el Apéndice A con la derivación a mano de los grados. La cita de Serre se reformula: Thm.
