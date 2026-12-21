@@ -83,4 +83,5 @@ T = P_{n+1}; bala X_k = P_k − x·b_{k−1}·d_k (Horner b_0 = c_0, b_k = x b_{
 - `lean/` — formalización Lean 4/Mathlib de R4 (`OrigamiMultifold/*.lean`; Mathlib copiado localmente en
   `lean/.lake`, no versionado). Compilar con `cd lean; lake build`.
 - `paper/r4_note.tex` — nota con R4 y la cota inferior.
+- `paper/9osme/r4_9osme.tex` — versión para 9OSME (plantilla oficial; compilar con pdflatex + bibtex).
 - `docs/` — literatura, resultados, plan.

@@ -1,0 +1,68 @@
+\begin{thebibliography}{99}
+\newcommand{\enquote}[1]{``#1''}
+\newcommand{\doi}[1]{doi:#1}
+
+\bibitem[Alperin and Lang~09]{AlperinLang2009}
+Roger~C. Alperin and Robert~J. Lang.
+\newblock \enquote{One-, Two-, and Multi-Fold Origami Axioms.}
+\newblock In \emph{Origami$^{4}$: Fourth International Meeting of Origami
+  Science, Mathematics, and Education}, edited by Robert~J. Lang, pp.~371--393.
+  Natick, MA: A K Peters, 2009.
+
+\bibitem[Alperin and Lang~nd]{AlperinLangPre}
+Roger~C. Alperin and Robert~J. Lang.
+\newblock \enquote{One-, Two-, and Multi-Fold Origami Axioms.}
+\newblock Preprint, n.d.
+\newblock Available online
+  (\url{https://langorigami.com/wp-content/uploads/2015/09/o4_multifold_axioms.pdf}).
+
+\bibitem[Fulton~98]{Fulton}
+William Fulton.
+\newblock \emph{Intersection Theory}, Second edition.
+\newblock Berlin: Springer, 1998.
+
+\bibitem[Hull~11]{Hull2011}
+Thomas~C. Hull.
+\newblock \enquote{Solving Cubics with Creases: The Work of {B}eloch and
+  {L}ill.}
+\newblock \emph{American Mathematical Monthly} 118:4 (2011), 307--315.
+
+\bibitem[Hull~20]{Hull2020}
+Thomas~C. Hull.
+\newblock \emph{Origametry: Mathematical Methods in Paper Folding}.
+\newblock Cambridge: Cambridge University Press, 2020.
+
+\bibitem[K{\"o}nig and Nedrenco~16]{KonigNedrenco2016}
+J.~K{\"o}nig and D.~Nedrenco.
+\newblock \enquote{Septic Equations are Solvable by 2-Fold Origami.}
+\newblock \emph{Forum Geometricorum} 16 (2016), 193--205.
+
+\bibitem[Lill~67]{Lill1867}
+Eduard Lill.
+\newblock \enquote{R{\'e}solution graphique des {\'e}quations num{\'e}riques de
+  tous les degr{\'e}s {\`a} une seule inconnue.}
+\newblock \emph{Nouvelles Annales de Math{\'e}matiques} 6 (1867), 359--362.
+
+\bibitem[Lucero~18]{Lucero2018}
+Jorge~C. Lucero.
+\newblock \enquote{Geometric Solution of a Quintic Equation by Two-Fold
+  Origami.}
+\newblock \emph{International Journal of Geometry} 7:1 (2018), 61--68.
+
+\bibitem[Lucero~19]{Lucero2019}
+Jorge~C. Lucero.
+\newblock \enquote{Division of an Angle into Equal Parts and Construction of
+  Regular Polygons by Multi-Fold Origami.}
+\newblock \emph{Forum Geometricorum} 19 (2019), 45--52.
+
+\bibitem[Nishimura~15]{Nishimura2015}
+Y.~Nishimura.
+\newblock \enquote{Solving Quintic Equations by Two-Fold Origami.}
+\newblock \emph{Forum Mathematicum} 27:3 (2015), 1379--1387.
+
+\bibitem[Serre~08]{Serre}
+Jean-Pierre Serre.
+\newblock \emph{Topics in {G}alois Theory}, Second edition.
+\newblock Wellesley, MA: A K Peters, 2008.
+
+\end{thebibliography}
