@@ -384,3 +384,15 @@ desplazamientos y 2 direcciones por alineación), así que con estos tipos de pa
 un ritmo de 4 ni siquiera en el sentido de la dominancia, y los híbridos sólo ganan una constante.
 Para un ritmo asintótico mayor que 2 haría falta (a) una familia con inversión controlada y más de 2
 parámetros útiles por pliegue, o (b) salir del modelo "un único k-fold con E = f" (pasos iterados, D2).
+
+## R2'' — Cota inferior: demostración completa del paso de torres y caso elemental (2026-12-24)
+
+- **Exacto (en papel).** Lema de torres: si [K_i : K_{i−1}] ≤ N en una torre K_0 ⊆ … ⊆ K_m, todo factor
+  de composición del grupo de Galois de la clausura normal es una sección de S_N (serie normal por
+  clausuras normales; cada escalón se mete en un producto de subgrupos de S_N; herencia de factores
+  de composición por cocientes, series normales y subgrupos de productos). Escrito en
+  `paper/r4_note.tex` (Lemas 14–16) y en la versión 9OSME.
+- **Exacto (observación).** Para un único k-pliegue con datos racionales la cota n ≤ 16^k sale sólo de
+  la ley de las torres (ejemplo irreducible con n raíces reales: ∏(x − 4i) − 2, Eisenstein en 2). Con
+  pasos previos de un pliegue basta lo mismo si n ≥ 5 es primo. Los grupos hacen falta para n
+  compuesto o para torres de pasos multipliegue. Observación 17 de la nota.

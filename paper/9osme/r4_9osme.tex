@@ -23,6 +23,7 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Pol}{\mathcal{P}}
+\newcommand{\Gal}{\operatorname{Gal}}
 \setlength{\emergencystretch}{2em}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -510,29 +511,103 @@ $n\ge5$ over $\Q$ with real roots, then $16^k\ge n$, i.e.\ $k_n\ge\lceil\log_{16
 \end{enumerate}
 \end{proposition}
 
+The proof of (ii) combines a degree count, as in Wantzel's theorem, with a composition-factor
+argument, as in the Abel--Ruffini theorem. We first isolate the group theory and the field theory.
+All fields have characteristic $0$.
+
+A group $S$ is a \emph{section} of a group $G$ if $S\cong A/B$ with $B\trianglelefteq A\le G$. A section
+of a section of $G$ is a section of $G$, and if $G$ is finite then $|S|$ divides $|G|$.
+
+\begin{lemma}\label{lem:sections}
+Let $G$ be a finite group.
+\begin{enumerate}[label=(\alph*)]
+\item If $N\trianglelefteq G$, the composition factors of $G$ are those of $N$ together with those of
+$G/N$. In particular every composition factor of a quotient of $G$ is a composition factor of $G$.
+\item If $G=H_0\trianglerighteq H_1\trianglerighteq\cdots\trianglerighteq H_m=\{e\}$ is a normal series, every
+composition factor of $G$ is a composition factor of some $H_{i-1}/H_i$.
+\item If $H\le G_1\times\cdots\times G_r$, every composition factor of $H$ is a section of some $G_j$.
+\end{enumerate}
+\end{lemma}
+
 \begin{proof}
-(i) $\mathrm{Gal}(\bar F/F)$ permutes the isolated points of the complex solution set, which is
-defined over $F$. By the refined B\'ezout theorem there are at most $\prod\deg\le4^{2k}$ of them,
-whether or not they are nonsingular \cite[Ex.~8.4.6, Thm.~12.3]{Fulton}. (Fulton states it
-projectively; the affine version follows by homogenising, since isolated affine points are
-$0$-dimensional components of the projective intersection.) So the orbit of our solution, and hence
-the degree of the field it generates, is at most $16^k$.
-
-(ii) First, there is a polynomial $f\in\Q[x]$ of degree $n$ with $n$ real roots and Galois group
-$S_n$. Take $g=T_n+\varepsilon x$, a perturbed Chebyshev polynomial, with $\varepsilon\in\Q$ small
-and generic. Then $g$ is a Morse polynomial (simple critical points with distinct critical values),
-and $g-t$ has $n$ real roots for all $t$ in an interval $I$. By \cite[Thm.~4.4.1]{Serre}, $g-T$ has
-Galois group $S_n$ over $\Q(T)$. By Hilbert's irreducibility theorem, the $t\in\Q$ for which the
-group drops form a thin set, and a thin subset of $\Q$ does not contain all rationals of a nonempty
-interval (by the counting estimates for thin sets in \cite[\S3.4]{Serre}). So some $t\in I\cap\Q$
-gives $f=g-t$ with group $S_n$.
-
-A root of $f$ lies in a tower of extensions of degree $\le N=16^k$. The Galois group of the normal
-closure of such a tower has a subnormal series whose factors embed in products of subgroups of $S_N$.
-Hence, by Jordan--H\"older, each composition factor is a composition factor of a subgroup of $S_N$.
-Since $A_n$ is a composition factor of $S_n$, we get $n!/2\le N!$. As $(n-1)!<n!/2$ for $n\ge3$, this
-forces $N\ge n$.
+(a) A composition series of $G/N$ has the form $\{N\}=G_0/N\trianglelefteq\cdots\trianglelefteq G_s/N=G/N$
+with $(G_i/N)/(G_{i-1}/N)\cong G_i/G_{i-1}$. Appending $G_1,\dots,G_s$ to a composition series of $N$ gives
+a composition series of $G$ whose factors are those of $N$ and of $G/N$; conclude by Jordan--Hölder.
+(b) Apply (a) to $H_i\trianglelefteq H_{i-1}$ for $i=m,\dots,1$.
+(c) Let $\pi_j$ be the $j$-th projection and $K_j=\ker\pi_1\cap\dots\cap\ker\pi_j$. The groups
+$H\cap K_j$ form a normal series of $H$, and $\pi_j$ maps $(H\cap K_{j-1})/(H\cap K_j)$ injectively into
+$G_j$. A composition factor of a subgroup of $G_j$ is a section of $G_j$; conclude by (b).
 \end{proof}
+
+\begin{lemma}\label{lem:tower}
+Let $K_0\subseteq K_1\subseteq\dots\subseteq K_m$ be a tower of finite extensions with
+$[K_i:K_{i-1}]\le N$ for all $i$, and let $M$ be the normal closure of $K_m/K_0$. Then every composition
+factor of $\Gal(M/K_0)$ is a section of the symmetric group $S_N$.
+\end{lemma}
+
+\begin{proof}
+Let $M_i$ be the normal closure of $K_i/K_0$, so $K_0=M_0\subseteq M_1\subseteq\dots\subseteq M_m=M$ and
+each $M_i/K_0$ is Galois. Put $G=\Gal(M/K_0)$ and $H_i=\Gal(M/M_i)$. Then $H_i\trianglelefteq G$, and by the
+fundamental theorem $H_{i-1}/H_i\cong\Gal(M_i/M_{i-1})$. By Lemma~\ref{lem:sections}(b) it suffices to
+show that every composition factor of $\Gal(M_i/M_{i-1})$ is a section of $S_N$.
+
+Write $K_i=K_{i-1}(a_i)$ and let $f_i\in K_{i-1}[x]$ be the minimal polynomial of $a_i$, of degree
+$d_i\le N$. The field $M_i$ is generated over $K_0$ by the conjugates $\sigma(K_i)$, $\sigma$ running over
+the $K_0$-embeddings into an algebraic closure, and $\sigma(K_i)=\sigma(K_{i-1})(\sigma(a_i))$ with
+$\sigma(K_{i-1})\subseteq M_{i-1}$. So $M_i$ is the compositum over $M_{i-1}$ of the splitting fields
+$E_\sigma$ of the finitely many distinct polynomials $f_i^\sigma\in M_{i-1}[x]$, each of degree $d_i$ with
+distinct roots. Restriction gives an injection
+$\Gal(M_i/M_{i-1})\hookrightarrow\prod_\sigma\Gal(E_\sigma/M_{i-1})$, and each $\Gal(E_\sigma/M_{i-1})$ acts
+faithfully on the $d_i$ roots of $f_i^\sigma$, so it embeds in $S_{d_i}\le S_N$. Lemma~\ref{lem:sections}(c)
+concludes.
+\end{proof}
+
+\begin{lemma}\label{lem:Snreal}
+For every $n\ge2$ there is $f\in\Q[x]$ of degree $n$ with $n$ distinct real roots and Galois group $S_n$.
+\end{lemma}
+
+\begin{proof}
+Take $g=T_n+\varepsilon x$, a perturbed Chebyshev polynomial, with $\varepsilon\in\Q$ small and nonzero.
+The critical points of $T_n$ are simple, with values $\pm1$; after the perturbation they remain simple
+and the critical values become distinct, so $g$ is a Morse polynomial, and $g-t$ has $n$ real roots for
+all $t$ in an interval $I$ around $0$. By \cite[Thm.~4.4.1]{Serre}, $g-T$ has Galois group $S_n$ over
+$\Q(T)$. By Hilbert's irreducibility theorem, the $t\in\Q$ for which the group drops form a thin set,
+and a thin subset of $\Q$ does not contain all rationals of a nonempty interval (by the counting
+estimates for thin sets in \cite[\S3.4]{Serre}). So some $t\in I\cap\Q$ gives $f=g-t$ with group $S_n$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:lower}]
+(i) The alignment equations of the step, after clearing denominators, have coefficients in $F$ and
+degree $\le4$. Let $s$ be the vector of coordinates of the creases produced. By assumption $s$ is an
+isolated point, i.e.\ a $0$-dimensional irreducible component, of the complex solution set, which is
+defined over $F$; so $s$ is algebraic over $F$ and $\Gal(\bar F/F)$ maps $s$ to isolated points. By the
+refined Bézout theorem there are at most $\prod\deg\le4^{2k}$ isolated points, whether or not they are
+nonsingular \cite[Ex.~8.4.6, Thm.~12.3]{Fulton}. (Fulton states it projectively; the affine version
+follows by homogenising, since isolated affine points are $0$-dimensional components of the projective
+intersection.) The degree $[F(s):F]$ equals the number of $F$-embeddings of $F(s)$, that is, the size of
+the orbit of $s$; so it is at most $16^k$.
+
+(ii) Let $f$ be as in Lemma~\ref{lem:Snreal}. A construction solving $f$ gives a tower
+$\Q=K_0\subseteq\dots\subseteq K_m$ containing a root of $f$, where each $K_i$ is obtained by adjoining the
+coordinates of the creases of one step (degree $\le N=16^k$ by (i)) or of an intersection of lines
+(degree $1$). Let $M$ be the normal closure of $K_m/\Q$. As $M/\Q$ is normal and contains a root of the
+irreducible $f$, it contains its splitting field $L_f$, so $S_n\cong\Gal(L_f/\Q)$ is a quotient of
+$\Gal(M/\Q)$. By Lemma~\ref{lem:sections}(a), the simple group $A_n$ ($n\ge5$) is a composition factor
+of $\Gal(M/\Q)$, hence a section of $S_N$ by Lemma~\ref{lem:tower}. Thus $n!/2$ divides $N!$, so
+$n!/2\le N!$; as $(n-1)!<n!/2$ for $n\ge3$, this forces $N\ge n$.
+\end{proof}
+
+\emph{Remark (when degrees suffice).}
+For the literal question of Open Problem~4.2 with rational data, i.e.\ a single $k$-fold step over
+$\Q$, no group theory is needed: if $f$ is irreducible of degree $n$ and a root $x_0$ lies in $\Q(s)$, the
+tower law gives $n=[\Q(x_0):\Q]\le[\Q(s):\Q]\le16^k$. An irreducible polynomial with $n$ real roots is for
+instance $\prod_{i=1}^n(x-4i)-2$ (Eisenstein at $2$; at the points $4i+2$ the product has absolute value
+$\ge2^n>2$ and alternating signs). The same count works if the $k$-fold step is preceded by single folds,
+which give a base field $F$ of degree $2^a3^b$, provided $n\ge5$ is prime: $n$ divides
+$[F(s):\Q]=[F(s):F]\,[F:\Q]$ and is prime to $[F:\Q]$, so $n\le[F(s):F]\le16^k$. For composite $n$, or for
+arbitrary towers of multifold steps, degrees alone do not suffice, and the composition-factor argument
+of Lemma~\ref{lem:tower} is needed.
+
 
 Thus $\lceil\log_{16}n\rceil\le k_n\le\lfloor n/2\rfloor$, the lower bound in this model. Outside it
 (non-isolated complex solutions, or alignments composing reflections in several creases) the lower
