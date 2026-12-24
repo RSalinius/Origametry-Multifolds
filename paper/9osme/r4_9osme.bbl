@@ -16,6 +16,15 @@ Roger~C. Alperin and Robert~J. Lang.
 \newblock Available online
   (\url{https://langorigami.com/wp-content/uploads/2015/09/o4_multifold_axioms.pdf}).
 
+\bibitem[Chow and Fan~09]{ChowFan2009}
+Timothy~Y. Chow and C.~Kenneth Fan.
+\newblock \enquote{The Power of Multifolds: Folding the Algebraic Closure of
+  the Rational Numbers.}
+\newblock In \emph{Origami$^{4}$: Fourth International Meeting of Origami
+  Science, Mathematics, and Education}, edited by Robert~J. Lang. Natick, MA: A
+  K Peters, 2009.
+\newblock ArXiv:0808.1517.
+
 \bibitem[Fulton~98]{Fulton}
 William Fulton.
 \newblock \emph{Intersection Theory}, Second edition.

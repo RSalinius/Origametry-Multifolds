@@ -60,7 +60,7 @@ of degree $n$, and Hull asked whether this bound can be improved (Open Problem~4
 \emph{Origametry}). We show that $k$ simultaneous folds solve every real equation of degree at most
 $2k+1$, so $k_n\le\lfloor n/2\rfloor$. The construction uses only the alignments $\AL{6}$, $\AL{1}$
 and $\AL{10}$, the last with two distinct lines. The data are rational in the coefficients, and the
-real solutions correspond exactly to the real roots. The proof is formalised in Lean~4. In a model
+real solutions correspond exactly to the real roots. The upper bound and its converse are formalised in Lean~4 for an explicit choice of directions. In a model
 with isolated solutions we also prove $k_n\ge\lceil\log_{16}n\rceil$.
 \end{abstract}
 
@@ -125,11 +125,11 @@ $n\ge5$.
   \label{tab:folds}
 \end{table}
 
-\emph{Credit and scope.} For $k=2$ the axiom $\mathcal{A}_2$ is the two-fold axiom $\AL{1}6ab10a$,
+\emph{Credit and scope.} For $k=2$ the axiom $\mathcal{A}_2$ is the two-fold axiom $\AL{1}\,6ab\,10a$,
 which appears (with generic data) in the Alperin--Lang enumeration of $489$ two-fold axioms. Their
 complete listing \cite[pp.~382--383]{AlperinLang2009} gives only names; complexities are reported
 only for the families $\AL{3}ab*$, $\AL{3}a6b*$ and $\AL{6}ab*$ \cite[pp.~385--386]{AlperinLang2009}.
-$\AL{1}6ab10a$ is mentioned only once, for the quartic, with $L_1=L_2$ \cite[p.~387]{AlperinLang2009},
+$\AL{1}\,6ab\,10a$ is mentioned only once, for the quartic, with $L_1=L_2$ \cite[p.~387]{AlperinLang2009},
 and no degree is given for it. So the case $k=2$ (quintics) may be implicit in their computations,
 and it is in any case covered by Nishimura's theorem. Our contribution is the chain $\mathcal{A}_k$ for
 every $k$, its exact analysis, and the resulting bound for all $n$.
@@ -137,7 +137,7 @@ every $k$, its exact analysis, and the resulting bound for all $n$.
 \emph{Status of the claims.} Theorem~\ref{thm:main} has a complete proof on paper
 (Sections~\ref{sec:recursion}--\ref{sec:proof}). It is formalised in Lean~4 for one explicit choice of
 directions, in both directions (Section~\ref{sec:verification}). The lower bound
-(Section~\ref{sec:lower}) is proved within an explicit model. The optimality remarks of
+(Section~\ref{sec:lower}) is proved within an explicit model. The remarks of
 Section~\ref{sec:remarks} are computational observations.
 
 
@@ -157,6 +157,8 @@ Alperin and Lang define $\AL{10}$ for arbitrary $L_1,L_2$ but use only $L_1=L_2$
 constructions, where the alignment says that $F_a\cap F_b\in L_1$. As in their definition, $\AL{10}$
 requires the virtual point to exist: a configuration in which $F_a\parallel L_1$ does not satisfy
 $\AL{10}$.
+As in Alperin and Lang, alignments are treated as algebraic conditions on the crease lines; we do not
+address whether a configuration can be folded physically (layer order, collisions).
 
 \begin{definition}[The axiom $\mathcal{A}_k$]
 Creases $F_1,\dots,F_k$; data: a point $O_h$ and a line $H$; lines $L_j,M_j$ ($1\le j\le k-1$); a
@@ -167,7 +169,7 @@ F_j\perp F_{j+1}\quad\text{and}\quad \rho_{F_{j+1}}(F_j\cap L_j)\in M_j\qquad(1\
 \end{gather*}
 These are $1+2(k-1)+1=2k$ conditions for the $2k$ degrees of freedom of $k$ lines. For $k=1$ this is
 Beloch's fold (two $\AL{6}$'s on one crease) \cite{Hull2011}, and for $k=2$ it is the two-fold axiom
-$\AL{1}6ab10a$ of the Alperin--Lang list.
+$\AL{1}\,6ab\,10a$ of the Alperin--Lang list.
 \end{definition}
 
 Figure~\ref{fig:quintic} shows $\mathcal{A}_2$ solving $x^5=2$ (Example~\ref{ex:quintic}).
@@ -375,7 +377,8 @@ exactly one vertical solution; it corresponds to the root of multiplicity $2k+1-
 at infinity. \qed
 
 \begin{proposition}[$\mathcal{A}_k$ is a $k$-fold axiom]\label{prop:axiom}
-For the data of Theorem~\ref{thm:main}, $\mathcal{A}_k$ satisfies Alperin--Lang's Definition~13:
+For the data of Theorem~\ref{thm:main}, and $f$ with at least one simple real root (true for
+generic $f$ with a real root), $\mathcal{A}_k$ satisfies Alperin--Lang's Definition~13:
 \begin{enumerate}[label=(\roman*)]
 \item the set of solutions is finite;
 \item the set of alignments is minimal;
@@ -393,7 +396,7 @@ triangular system $\Delta_1w_1=q_1$, $D_jw_{j+1}=Q_jw_j+\nu\beta_j$, $E(x)=0$. I
 triangular with diagonal entries $\Delta_1,D_1,\dots,D_{k-1}$ (nonzero, because they divide
 $\Delta_k$) and a multiple of $E'(x_0)\neq0$. So the solution is regular. If one condition is dropped,
 the remaining $2k-1$ equations have independent differentials there, so near the solution they
-define a smooth curve, i.e.\ infinitely many solutions. (A generic $f$ has only simple roots.)
+define a smooth curve, i.e.\ infinitely many solutions.
 
 (iii) Let $S\subsetneq\{F_1,\dots,F_k\}$ be nonempty, made of $c\ge1$ maximal runs of consecutive
 creases. The alignments involving only creases of $S$ are the two $\AL{1}$/$\AL{10}$ conditions of
@@ -415,8 +418,8 @@ $\mathcal{A}_1$ is Beloch's fold, which solves cubics \cite{Hull2011}.
 Take the creases $F_1\colon xX+Y+w_1=0$ and $F_2\colon -X+xY+w_2=0$, so $F_1\perp F_2$ for every
 $x$, and the data
 \begin{gather*}
-O_h=(\tfrac14,1),\quad H\colon y=\tfrac12;\qquad L\colon x=0,\quad M\colon x-2y=\tfrac12;\\
-O_t=(0,1),\quad T\colon y=0 .
+O_h=(\tfrac14,1),\quad H\colon Y=\tfrac12;\qquad L\colon X=0,\quad M\colon X-2Y=\tfrac12;\\
+O_t=(0,1),\quad T\colon Y=0 .
 \end{gather*}
 The head and tail alignments give $w_1=(x^2-x-3)/4$ and $w_2=-(x^2-1)/(2x)$, and the eliminant is
 $E=8(x^5-2)$. So the unique real solution has $x_0=\sqrt[5]{2}$ (Figure~\ref{fig:quintic}). In
@@ -459,25 +462,13 @@ factor $n_L\cdot n'$. After cancelling, each crease contributes one new coeffici
 This is the Horner/Lill recursion of Alperin--Lang, giving degree $k+2$. With $L\ne M$ each crease
 contributes two coefficients and two degrees.
 
-\subsection*{Optimality within the Linear Framework (Computational Observation)}
-Call a $k$-fold \emph{linear} if the directions of all creases are determined by one slope parameter
-$x$ through $\AL{1}$ (or are constant, through $\AL{2}$), and every other alignment is linear in the
-offsets once the directions are fixed. Then the eliminant is the determinant of a $(k+1)\times(k+1)$
-matrix of polynomials in $x$. A computer enumeration shows that, for every two-fold alignment of the
-Alperin--Lang list between perpendicular, parallel or constant-direction creases, the corresponding
-row has degree $\le2$ in $x$. If so, $\deg E\le2k+2$: linear $k$-folds cannot solve degree $2k+3$,
-and Theorem~\ref{thm:main} is optimal among them up to one degree. We have not proved the row bound
-by hand. In addition, an exhaustive search for $k=2$ and a random sample of $3000$ of the $72\,792$
-configurations for $k=3$ found no linear axiom reaching degree $2k+2$. This is evidence, not a proof.
-
-\subsection*{Beyond the Linear Framework (Numerical)}
-K\"onig and Nedrenco's axiom $\AL{6}ab8$ is nonlinear: the second crease is the perpendicular
-bisector of a point and the reflection of another point in the first crease. It reaches degree $7$
-with two folds for generic septics. Chains of such steps double the degree at each step but add only
-four parameters. Numerically, a three-fold hybrid ($\AL{6}$, $\AL{8}$, $\AL{1}+\AL{10}$, $\AL{6}$) is
-dominant onto degree-$13$ polynomials. But a monodromy computation (not certified, and not
-saturated) indicates that inverting it requires an algebraic function of degree $\gtrsim6000$, so we
-do not expect it to be single-fold invertible.
+\subsection*{Beyond This Construction}
+Two computational observations, which we do not claim as theorems, suggest that the rate of two
+degrees per fold is hard to beat. If all crease directions are tied to one slope parameter and every
+other alignment is linear in the offsets, an enumeration of the Alperin--Lang alignments indicates
+that $k$ folds reach at most degree $2k+2$. Nonlinear chains in the style of K\"onig and Nedrenco gain
+degree faster, but a numerical monodromy computation for a three-fold example suggests that
+inverting them is far from single-fold constructible. Details and scripts are in the repository.
 
 
 \section{A Logarithmic Lower Bound}
@@ -493,9 +484,11 @@ finitely many \emph{real} solutions; a real solution isolated among real solutio
 principle lie on a positive-dimensional complex component, and the model excludes this.) A
 \emph{construction} is a finite sequence of steps with at most $k$ creases each, together with
 intersections of lines. So the model allows towers of steps, which is more than Open Problem~4.2
-asks: a lower bound in this model is in particular a lower bound for a single $k$-fold.
+asks: a lower bound in this model is in particular a lower bound for a single $k$-fold. Some restriction of this kind is needed: Chow and Fan \cite{ChowFan2009} showed that
+one-parameter multifolds, with a number of creases that grows with the degree, construct every
+algebraic number. The bound below says how fast the number of simultaneous creases must grow.
 
-We use the line coordinates of Alperin--Lang: $(X,Y)$ stands for the line $xX+yY+1=0$. A rational
+We use the line coordinates of Alperin--Lang: $(X,Y)$ stands for the line $\{(p_1,p_2): Xp_1+Yp_2+1=0\}$. A rational
 translation moves the origin off the finitely many creases of a step. After clearing denominators
 (Appendix~\ref{app:degrees}), which does not change the solutions near a solution where the
 denominators do not vanish, the alignment equations have the following total degrees in the
@@ -560,8 +553,8 @@ degree $\le2k+3$ there are offset data such that the eliminant is $f$. At every 
 $x_0\notin\{2,-\tfrac12\}$ of $f$, the creases $F_j\colon n_j(x_0)\cdot X+N_j(x_0)/\Delta_j(x_0)=0$
 satisfy every alignment ($\AL{6}$ at both ends, $\AL{1}$ and $\AL{10}$ at each step). The excluded
 values are the zeros of the $\Delta_j$, and can be avoided by translating $f$.
-\item \texttt{R4\_explicit\_converse} (solutions give roots): for the same data, every real
-configuration with non-vertical first crease that satisfies all the alignments, with the virtual
+\item \texttt{R4\_explicit\_converse} (solutions give roots): for the same data, every real configuration of creases with normals $n_j(x_0)$ (so $\AL{1}$ holds by construction)
+that satisfies the remaining alignments, with the virtual
 points $F_j\cap L_j$ defined, has slope parameter a root of $f$. This is Lemma~\ref{lem:identity},
 proved with no division.
 \end{itemize}
@@ -596,7 +589,7 @@ $\log_{16}n$ and $n/2$.
 \section{Degrees of the Alignment Equations}
 \label{app:degrees}
 
-Write a crease as $F=(X,Y)$, i.e.\ the line $xX+yY+1=0$; its normal is $F$ itself and
+Write a crease as $F=(X,Y)$, i.e.\ the line $\{(p_1,p_2): Xp_1+Yp_2+1=0\}$; its normal is $F$ itself and
 $|F|^2=X^2+Y^2$. For a point $P$ and a line $L=(L_1,L_2)$ (similarly written) we use three elementary
 facts.
 \begin{enumerate}[label=(\Alph*)]

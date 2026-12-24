@@ -107,11 +107,11 @@ Theorem~\ref{thm:main} ($\lfloor n/2\rfloor$) & 2 & 2 & 3 & 3 & 4 & 4 & $\lfloor
 \caption{Number of simultaneous folds. For generic septics two folds suffice \cite{KonigNedrenco2016}.}
 \end{table}
 
-\emph{Credit and scope.} For $k=2$ the axiom $\mathcal{A}_2$ is the two-fold axiom $\AL{1}6ab10a$,
+\emph{Credit and scope.} For $k=2$ the axiom $\mathcal{A}_2$ is the two-fold axiom $\AL{1}\,6ab\,10a$,
 which appears (with generic data) in the Alperin--Lang enumeration of $489$ two-fold axioms. Their
 complete listing of these axioms \cite[pp.~382--383]{AlperinLang2009} gives only names; complexities
 are reported only for the families $\AL{3}ab*$, $\AL{3}a6b*$ and $\AL{6}ab*$ \cite[pp.~385--386]{AlperinLang2009}.
-$\AL{1}6ab10a$ is mentioned only once, for the quartic, with $L_1=L_2$ \cite[p.~387]{AlperinLang2009},
+$\AL{1}\,6ab\,10a$ is mentioned only once, for the quartic, with $L_1=L_2$ \cite[p.~387]{AlperinLang2009},
 and no degree is given for it. So the case $k=2$ (quintics) may be implicit in their computations,
 and it is in any case covered by Nishimura's theorem. Our contribution is the chain $\mathcal{A}_k$ for
 every $k$, its exact analysis, and the resulting bound for all $n$.
@@ -134,6 +134,8 @@ Alperin and Lang define $\AL{10}$ for arbitrary $L_1,L_2$ but use only $L_1=L_2$
 constructions, where the alignment says that $F_a\cap F_b\in L_1$. As in their definition, $\AL{10}$
 requires the virtual point to exist: a configuration in which $F_a\parallel L_1$ does not satisfy
 $\AL{10}$.
+As in Alperin and Lang, alignments are treated as algebraic conditions on the crease lines; we do not
+address whether a configuration can be folded physically (layer order, collisions).
 
 \begin{definition}[The axiom $\mathcal{A}_k$]
 Creases $F_1,\dots,F_k$; data: a point $O_h$ and a line $H$; lines $L_j,M_j$ ($1\le j\le k-1$); a
@@ -144,7 +146,7 @@ F_j\perp F_{j+1}\quad\text{and}\quad \rho_{F_{j+1}}(F_j\cap L_j)\in M_j\qquad(1\
 \end{gather*}
 These are $1+2(k-1)+1=2k$ conditions for the $2k$ degrees of freedom of $k$ lines. For $k=1$ this is
 Beloch's fold (two $\AL{6}$'s on one crease), and for $k=2$ it is the two-fold axiom
-$\AL{1}6ab10a$ of the Alperin--Lang list.
+$\AL{1}\,6ab\,10a$ of the Alperin--Lang list.
 \end{definition}
 
 \section{The polynomial recursion}
@@ -305,7 +307,8 @@ exactly one vertical solution; it corresponds to the root of multiplicity $2k+1-
 at infinity. \qed
 
 \begin{proposition}[$\mathcal{A}_k$ is a $k$-fold axiom]\label{prop:axiom}
-For the data of Theorem~\ref{thm:main}, $\mathcal{A}_k$ satisfies Alperin--Lang's Definition~13:
+For the data of Theorem~\ref{thm:main}, and $f$ with at least one simple real root (true for
+generic $f$ with a real root), $\mathcal{A}_k$ satisfies Alperin--Lang's Definition~13:
 \begin{enumerate}[label=(\roman*)]
 \item the set of solutions is finite;
 \item the set of alignments is minimal;
@@ -323,7 +326,7 @@ triangular system $\Delta_1w_1=q_1$, $D_jw_{j+1}=Q_jw_j+\nu\beta_j$, $E(x)=0$. I
 triangular with diagonal entries $\Delta_1,D_1,\dots,D_{k-1}$ (nonzero, because they divide $\Delta_k$)
 and a multiple of $E'(x_0)\neq0$. So the solution is regular. If one condition is dropped, the
 remaining $2k-1$ equations have independent differentials there, so near the solution they define a
-smooth curve, i.e.\ infinitely many solutions. (A generic $f$ has only simple roots.)
+smooth curve, i.e.\ infinitely many solutions.
 
 (iii) Let $S\subsetneq\{F_1,\dots,F_k\}$ be nonempty, made of $c\ge1$ maximal runs of consecutive
 creases. The alignments involving only creases of $S$ are the two $\AL{1}$/$\AL{10}$ conditions of each
@@ -343,8 +346,8 @@ $\mathcal{A}_1$ is Beloch's fold, which solves cubics \cite{Hull2011}.
 Take the creases $F_1\colon xX+Y+w_1=0$ and $F_2\colon -X+xY+w_2=0$, so $F_1\perp F_2$ for every $x$, and
 the data
 \begin{gather*}
-O_h=(\tfrac14,1),\quad H\colon y=\tfrac12;\qquad L\colon x=0,\quad M\colon x-2y=\tfrac12;\\
-O_t=(0,1),\quad T\colon y=0 .
+O_h=(\tfrac14,1),\quad H\colon Y=\tfrac12;\qquad L\colon X=0,\quad M\colon X-2Y=\tfrac12;\\
+O_t=(0,1),\quad T\colon Y=0 .
 \end{gather*}
 The head and tail alignments give $w_1=(x^2-x-3)/4$ and $w_2=-(x^2-1)/(2x)$, and the eliminant is
 $E=8(x^5-2)$. So the unique real solution has $x_0=\sqrt[5]{2}$. In words: fold $O_h$ onto $H$ with
@@ -417,9 +420,11 @@ finitely many \emph{real} solutions; a real solution isolated among real solutio
 lie on a positive-dimensional complex component, and the model excludes this.) A \emph{construction}
 is a finite sequence of steps with at most $k$ creases each, together with intersections of lines. So
 the model allows towers of steps, which is more than Open Problem~4.2 asks: a lower bound in this
-model is in particular a lower bound for a single $k$-fold.
+model is in particular a lower bound for a single $k$-fold. Some restriction of this kind is needed: Chow and Fan \cite{ChowFan2009} showed that
+one-parameter multifolds, with a number of creases that grows with the degree, construct every
+algebraic number. The bound below says how fast the number of simultaneous creases must grow.
 
-We use the line coordinates of Alperin--Lang: $(X,Y)$ stands for the line $xX+yY+1=0$. A rational
+We use the line coordinates of Alperin--Lang: $(X,Y)$ stands for the line $\{(p_1,p_2): Xp_1+Yp_2+1=0\}$. A rational
 translation moves the origin off the finitely many creases of a step. After clearing denominators
 (Appendix~\ref{app:degrees}), which does not change the solutions near a solution where the
 denominators do not vanish, the alignment equations have the following total degrees in the
@@ -486,8 +491,8 @@ $x_0\notin\{2,-\tfrac12\}$ of $f$, the creases
 $F_j\colon n_j(x_0)\cdot X+N_j(x_0)/\Delta_j(x_0)=0$ satisfy every alignment ($\AL{6}$ at both ends,
 $\AL{1}$ and $\AL{10}$ at each step). The excluded values are the zeros of the $\Delta_j$, and can be
 avoided by translating $f$.
-\item \texttt{R4\_explicit\_converse} (solutions give roots): for the same data, every real
-configuration with non-vertical first crease that satisfies all the alignments, with the virtual
+\item \texttt{R4\_explicit\_converse} (solutions give roots): for the same data, every real configuration of creases with normals $n_j(x_0)$ (so $\AL{1}$ holds by construction)
+that satisfies the remaining alignments, with the virtual
 points $F_j\cap L_j$ defined, has slope parameter a root of $f$. This is Lemma~\ref{lem:identity},
 proved with no division (\texttt{R4\_converse}).
 \end{itemize}
@@ -517,7 +522,7 @@ computational observation of Section~\ref{sec:remarks}.
 \appendix
 \section{Degrees of the alignment equations}\label{app:degrees}
 
-Write a crease as $F=(X,Y)$, i.e.\ the line $xX+yY+1=0$; its normal is $F$ itself and $|F|^2=X^2+Y^2$.
+Write a crease as $F=(X,Y)$, i.e.\ the line $\{(p_1,p_2): Xp_1+Yp_2+1=0\}$; its normal is $F$ itself and $|F|^2=X^2+Y^2$.
 For a point $P$ and a line $L=(L_1,L_2)$ (similarly written) we use three elementary facts.
 \begin{enumerate}[label=(\Alph*)]
 \item $\rho_F(P)=U_F(P)/|F|^2$ with $U_F(P)=|F|^2P-2(F\cdot P+1)F$, of degree $2$ in $F$.

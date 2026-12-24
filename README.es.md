@@ -19,8 +19,8 @@ Alperin–Lang (2009), vía el método de Lill.
   teorema `R4_explicit_roots` fija unas direcciones explícitas y afirma:
   - para todo k, todo polinomio real de grado ≤ 2k + 3 es el eliminante del (k + 1)-fold;
   - en toda raíz real (≠ 2, −1/2), los pliegues cumplen todas las alineaciones.
-- **Cota inferior: k_n ≥ ⌈log₁₆ n⌉**, en el modelo donde cada paso da una solución regular (el
-  criterio de Alperin–Lang). La demostración:
+- **Cota inferior: k_n ≥ ⌈log₁₆ n⌉**, en el modelo donde cada paso da una solución aislada (por ejemplo,
+  regular: el criterio de Alperin–Lang). La demostración:
   - las ecuaciones de alineación tienen grado ≤ 4, así que por el Bézout refinado un paso de k
     pliegues da extensiones de grado ≤ 16^k;
   - un argumento de factores de composición con polinomios totalmente reales de grupo Sₙ obliga
@@ -35,7 +35,10 @@ Alperin–Lang (2009), vía el método de Lill.
 
 Así, en los modelos indicados, **⌈log₁₆ n⌉ ≤ k_n ≤ ⌊n/2⌋**.
 
-La nota está en [`paper/r4_note.tex`](paper/r4_note.tex) ([PDF](paper/r4_note.pdf)).
+La nota completa es [`paper/r4_note.tex`](paper/r4_note.tex) ([PDF](paper/r4_note.pdf)). La versión para
+9OSME, más corta y con la plantilla oficial, es
+[`paper/9osme/r4_9osme.tex`](paper/9osme/r4_9osme.tex) ([PDF](paper/9osme/r4_9osme.pdf)). La nota completa es
+la versión de referencia; la de congreso omite las observaciones computacionales largas.
 
 ## Estructura
 

@@ -19,8 +19,8 @@ k_n < n − 2? The bound n − 2 is due to Alperin and Lang (2009), via Lill's m
   `R4_explicit_roots` fixes explicit directions and states:
   - for every k, every real polynomial of degree ≤ 2k + 3 is the eliminant of the (k + 1)-fold;
   - at every real root (≠ 2, −1/2) the creases satisfy all the alignments.
-- **Lower bound: k_n ≥ ⌈log₁₆ n⌉**, in the model where each step yields a regular solution (the
-  Alperin–Lang criterion). The proof:
+- **Lower bound: k_n ≥ ⌈log₁₆ n⌉**, in the model where each step yields an isolated solution (e.g. a regular
+  one, the Alperin–Lang criterion). The proof:
   - the alignment equations have degree ≤ 4, so by the refined Bézout theorem a k-fold step gives
     field extensions of degree ≤ 16^k;
   - a composition-factor argument with totally real S_n polynomials then forces 16^k ≥ n.
@@ -32,7 +32,10 @@ k_n < n − 2? The bound n − 2 is due to Alperin and Lang (2009), via Lill's m
 
 So, in the stated models, **⌈log₁₆ n⌉ ≤ k_n ≤ ⌊n/2⌋**.
 
-The write-up is in [`paper/r4_note.tex`](paper/r4_note.tex) ([PDF](paper/r4_note.pdf)).
+The full write-up is [`paper/r4_note.tex`](paper/r4_note.tex) ([PDF](paper/r4_note.pdf)). The conference
+version for 9OSME, shorter and in the official template, is
+[`paper/9osme/r4_9osme.tex`](paper/9osme/r4_9osme.tex) ([PDF](paper/9osme/r4_9osme.pdf)). The full note is
+the reference version; the conference version omits the longer computational remarks.
 
 ## Repository layout
 
